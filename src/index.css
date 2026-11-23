@@ -1,0 +1,184 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  section[id] {
+    scroll-margin-top: 5rem;
+  }
+  body {
+    @apply bg-[#050411] text-white font-sans antialiased leading-relaxed;
+    overflow-x: hidden;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: rgba(139, 92, 246, 0.4);
+    color: #fff;
+  }
+  :focus-visible {
+    outline: 2px solid #8b5cf6;
+    outline-offset: 4px;
+  }
+
+  /* Reduced motion support */
+  @media (prefers-reduced-motion: reduce) {
+    *, ::before, ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .section-kicker {
+    @apply font-mono text-[10px] font-semibold uppercase tracking-[0.17em] text-[#B9A6FF];
+  }
+
+  .section-title {
+    @apply bg-gradient-to-r from-[#A78BFA] via-[#C4B5FD] to-[#38BDF8] bg-clip-text font-sans text-3xl font-semibold leading-tight tracking-[-0.035em] text-transparent md:text-4xl;
+  }
+
+  .body-copy {
+    @apply text-sm leading-7 text-zinc-300 md:text-[15px];
+  }
+
+  .space-panel {
+    background-color: rgba(8, 7, 24, 0.58);
+    background-image:
+      radial-gradient(1px 1px at 24px 31px, rgba(196, 181, 253, 0.45) 50%, transparent 100%),
+      radial-gradient(1px 1px at 137px 88px, rgba(255, 255, 255, 0.4) 50%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 212px 169px, rgba(56, 189, 248, 0.35) 50%, transparent 100%);
+    background-size: 240px 220px, 310px 280px, 370px 330px;
+    backdrop-filter: blur(3px);
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: stretch;
+    gap: 1rem;
+  }
+
+  @media (min-width: 768px) {
+    .footer-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .footer-grid {
+      grid-template-columns: minmax(0, 1.28fr) minmax(190px, 0.72fr) minmax(0, 1.05fr) minmax(0, 1.05fr);
+      gap: 1rem;
+    }
+  }
+}
+
+/* ── Custom Scrollbar ── */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: #050411; }
+::-webkit-scrollbar-thumb {
+  background: rgba(139, 92, 246, 0.45);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover { background: rgba(56,189,248,0.85); }
+
+/* ── Grid Background Pattern ── */
+.bg-grid-pattern {
+  background-size: 40px 40px;
+  background-image:
+    linear-gradient(to right,  rgba(255,255,255,0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255,255,255,0.025) 1px, transparent 1px);
+}
+
+/* ── Glassmorphism ── */
+.glass-panel {
+  background: rgba(10, 8, 29, 0.8);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(167,139,250,0.2);
+}
+
+.glass-panel-glow {
+  background: rgba(10, 8, 29, 0.84);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(139,92,246,0.35);
+  box-shadow: 0 10px 40px rgba(0,0,0,0.6), 0 0 30px rgba(139,92,246,0.18);
+}
+
+/* ── Gradient Text Utilities ── */
+.text-gradient-purple-cyan {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-[#A78BFA] via-[#818CF8] to-[#38BDF8];
+}
+
+.text-gradient-fire {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-[#8B5CF6] via-[#6366F1] to-[#22D3EE];
+}
+
+/* ── Section Dividers ── */
+.section-divider {
+  border-top: 1px solid rgba(255,255,255,0.05);
+}
+
+/* ── Cursor ── */
+@media (hover: hover) and (pointer: fine) {}
+
+/* ── Mobile canvas performance ── */
+@media (max-width: 640px) {
+  canvas { image-rendering: optimizeSpeed; }
+}
+
+.cosmic-stars {
+  background-image:
+    radial-gradient(1px 1px at 17px 29px, rgba(255,255,255,0.85) 50%, transparent 100%),
+    radial-gradient(1px 1px at 96px 132px, rgba(196,181,253,0.75) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 188px 74px, rgba(56,189,248,0.55) 50%, transparent 100%);
+  background-size: 220px 190px, 280px 250px, 330px 290px;
+  animation: star-drift 90s linear infinite;
+}
+
+@keyframes star-drift {
+  to { background-position: 220px 190px, -280px 250px, 330px -290px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cosmic-stars { animation: none; }
+}
+
+.skill-logo-float {
+  animation: skill-logo-float 5s ease-in-out infinite;
+}
+
+.engineering-code {
+  background-image:
+    radial-gradient(ellipse at center, rgba(91, 33, 182, 0.2), transparent 68%),
+    linear-gradient(rgba(139, 92, 246, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(139, 92, 246, 0.035) 1px, transparent 1px);
+  background-size: auto, 32px 32px, 32px 32px;
+  mask-image: radial-gradient(ellipse at center, black 5%, transparent 75%);
+}
+
+.engineering-code-row {
+  animation: code-glow 4s ease-in-out infinite alternate;
+}
+
+@keyframes skill-logo-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+@keyframes code-glow {
+  from { opacity: 0.16; }
+  to { opacity: 0.48; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skill-logo-float,
+  .engineering-code-row { animation: none; }
+}
