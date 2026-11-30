@@ -1,3 +1,4 @@
+
 export const projectsData = [
   {
     id: "fyp-management",
@@ -23,7 +24,7 @@ export const projectsData = [
     category: "Full Stack Development",
     highlights: [
       "Separate role-based dashboards for students, teachers, and administrators",
-      "Secure user authentication using JWT and bcrypt password hashing",
+      "Secure authentication using JWT and bcrypt password hashing",
       "Project proposal creation and management workflows",
       "Deadline tracking, feedback management, and notifications",
       "Account-scoped CRUD operations with MongoDB Atlas integration",
@@ -37,7 +38,7 @@ export const projectsData = [
     shortTitle: "GreenBasket",
     tagline: "Grocery Inventory, Orders & Sales Management",
     description:
-      "A web-based grocery store management application designed to simplify product management, customer order processing, and sales record tracking. It provides an interactive dashboard to monitor grocery store activities, manage product information, and handle customer orders efficiently. Developed using Python Flask with PostgreSQL database integration and a responsive Bootstrap-based frontend.",
+      "A web-based grocery store management application designed to simplify product management, customer order processing, and sales record tracking. It provides an interactive dashboard to monitor store activities, manage product information, and handle customer orders efficiently. Developed using Python Flask with PostgreSQL database integration and a responsive Bootstrap-based frontend.",
     technologies: [
       "Python",
       "Flask",
@@ -54,7 +55,7 @@ export const projectsData = [
       "https://github.com/himanshudhewle/grocery-store-management-system",
     liveUrl: "https://grocery-store-management-system-cc1t.onrender.com/",
     featured: true,
-    category: "Python Development",
+    category: "Backend Development",
     highlights: [
       "Interactive dashboard for monitoring grocery store activities",
       "Product listing and unit management",
@@ -96,17 +97,25 @@ export const projectsData = [
       "Property reviews and ratings",
       "Image uploads and property image presentation",
       "Interactive location maps using Mapbox",
-      "Responsive user interface with EJS and Bootstrap",
+      "Responsive user interface using EJS and Bootstrap",
     ],
   },
+
   {
     id: "personal-portfolio",
     title: "Personal Portfolio – Software Engineer Portfolio Website",
     shortTitle: "My Portfolio",
     tagline: "Personal Branding & Interactive Developer Portfolio",
     description:
-      "A modern, responsive personal portfolio website developed to showcase my technical skills, professional background, projects, and development experience. Features an interactive hero section, animated navigation, project showcases, technical skills, engineering approach, education details, and contact section. Designed with modern UI elements, smooth scrolling animations, responsive layouts, and interactive components to deliver an engaging user experience.",
-    technologies: ["React", "JavaScript", "HTML5", "CSS3"],
+      "A modern, responsive personal portfolio website developed to showcase my technical skills, professional background, projects, and development experience. It features an interactive hero section, animated navigation, project showcases, technical skills, engineering approach, education details, and a contact section. Designed with modern UI elements, smooth scrolling animations, responsive layouts, and interactive components to deliver an engaging user experience.",
+    technologies: [
+      "React",
+      "JavaScript",
+      "HTML5",
+      "CSS3",
+      "Tailwind CSS",
+      "Framer Motion",
+    ],
     image: "/projects/himanshuportfolio.webp",
     githubUrl: null,
     liveUrl: null,
@@ -122,39 +131,42 @@ export const projectsData = [
       "Responsive layouts for desktop, tablet, and mobile devices",
     ],
   },
+
   {
     id: "influmeet",
     title: "InfluMeet – Creator Meetup & Smart Event Management Platform",
-    shortTitle: "InfluMeet Event Platform",
-    tagline: "High-Capacity MERN Stack Event Management",
+    shortTitle: "InfluMeet",
+    tagline: "MERN Stack Event & Meetup Management Platform",
     description:
-      "I Developed a full-stack MERN-based event management platform designed to simplify the organization and management of influencer meetups, creator events and networking sessions. The platform enables organizers to create and manage events, control participant capacity, allocate entry slots and streamline attendee registration. Implemented digital ticket generation with QR-code verification for secure event entry, along with attendance tracking management.",
+      "A full-stack MERN-based event management platform designed to simplify the organization and management of influencer meetups, creator events, and networking sessions. The platform enables organizers to create and manage events, control participant capacity, allocate entry slots, and streamline attendee registration. Implemented digital ticket generation with QR-code verification for event entry, along with attendance tracking.",
     technologies: [
       "React.js",
       "Node.js",
       "Express.js",
       "MongoDB",
-      "QR Verification",
+      "QR Code Verification",
       "Tailwind CSS",
     ],
     image: "/projects/influmeet.webp",
     githubUrl: "https://github.com/himanshudhewle/influ-meet",
     liveUrl: null,
     featured: true,
-    category: "Full Stack",
+    category: "Full Stack Development",
     highlights: [
-      "Engineered automated QR ticket generation with encrypted verification payloads",
-      "Implemented capacity-based registration queues to prevent overselling",
-      "Capacity-based slot allocation and digital entry-ticket handling",
+      "Automated QR ticket generation with verification payloads",
+      "Capacity-based registration management to prevent overselling",
+      "Entry-slot allocation and digital ticket management",
+      "Attendance tracking for event organizers",
     ],
   },
+
   {
     id: "music-recommender",
     title: "AI-Powered Mood-Based Music Recommender",
     shortTitle: "Mood Music AI",
-    tagline: "Computer Vision & Emotional Audio Matching",
+    tagline: "Computer Vision & Emotion-Based Music Recommendation",
     description:
-      "I built an AI-powered music recommendation application that detects users' emotions through facial expressions and suggests music based on their moods. I used OpenCV and MediaPipe for facial feature processing and TensorFlow/Keras for emotion recognition. I also integrated the Spotify API with a Streamlit interface to display detected emotions and recommend mood-based music.",
+      "An AI-powered music recommendation application that detects users' emotions through facial expressions and suggests music based on their moods. Built using OpenCV and MediaPipe for facial feature processing and TensorFlow/Keras for emotion recognition. Integrated the Spotify API with a Streamlit interface to display detected emotions and recommend mood-based music.",
     technologies: [
       "Python",
       "Streamlit",
@@ -168,11 +180,11 @@ export const projectsData = [
     githubUrl: "https://github.com/himanshudhewle/mood-music-recommender",
     liveUrl: null,
     featured: false,
-    category: "AI & ML",
+    category: "AI & Machine Learning",
     highlights: [
       "Facial emotion detection using a webcam and OpenCV-based image processing",
-      "Music recommendation through a mood-to-playlist mapping workflow",
-      "Direct Spotify API integration serving context-aware audio playlists",
+      "Music recommendations through a mood-to-playlist mapping workflow",
+      "Spotify API integration for mood-based music recommendations",
     ],
   },
 ];

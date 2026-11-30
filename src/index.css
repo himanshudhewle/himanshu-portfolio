@@ -2,60 +2,124 @@
 @tailwind components;
 @tailwind utilities;
 
+/* =========================================
+   1. ROOT VARIABLES
+========================================= */
+
+:root {
+  color-scheme: dark;
+
+  --color-bg: #050411;
+  --color-panel: #080718;
+
+  --color-purple: #8B5CF6;
+  --color-purple-light: #A78BFA;
+  --color-purple-soft: #C4B5FD;
+
+  --color-cyan: #38BDF8;
+
+  --color-border: rgba(139, 92, 246, 0.2);
+  --color-text-muted: #A1A1AA;
+
+  --glass-bg: rgba(10, 8, 29, 0.82);
+
+  --ease-premium: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* =========================================
+   2. BASE STYLES
+========================================= */
+
 @layer base {
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
   }
+
+  body {
+    @apply bg-[#050411] text-white font-sans antialiased leading-relaxed;
+
+    overflow-x: clip;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
   section[id] {
     scroll-margin-top: 5rem;
   }
-  body {
-    @apply bg-[#050411] text-white font-sans antialiased leading-relaxed;
-    overflow-x: hidden;
-    text-rendering: optimizeLegibility;
+
+  img {
+    max-width: 100%;
+    height: auto;
   }
+
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+
   ::selection {
     background: rgba(139, 92, 246, 0.4);
     color: #fff;
   }
-  :focus-visible {
-    outline: 2px solid #8b5cf6;
-    outline-offset: 4px;
-  }
 
-  /* Reduced motion support */
-  @media (prefers-reduced-motion: reduce) {
-    *, ::before, ::after {
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: 0.01ms !important;
-      scroll-behavior: auto !important;
-    }
+  :focus-visible {
+    outline: 2px solid var(--color-purple-light);
+    outline-offset: 4px;
   }
 }
 
+/* =========================================
+   3. COMPONENT STYLES
+========================================= */
+
 @layer components {
+
+  /* Section Label */
+
   .section-kicker {
     @apply font-mono text-[10px] font-semibold uppercase tracking-[0.17em] text-[#B9A6FF];
   }
+
+  /* Section Heading */
 
   .section-title {
     @apply bg-gradient-to-r from-[#A78BFA] via-[#C4B5FD] to-[#38BDF8] bg-clip-text font-sans text-3xl font-semibold leading-tight tracking-[-0.035em] text-transparent md:text-4xl;
   }
 
+  /* Description Text */
+
   .body-copy {
     @apply text-sm leading-7 text-zinc-300 md:text-[15px];
   }
 
+  /* Cosmic Section Background */
+
   .space-panel {
     background-color: rgba(8, 7, 24, 0.58);
+
     background-image:
-      radial-gradient(1px 1px at 24px 31px, rgba(196, 181, 253, 0.45) 50%, transparent 100%),
-      radial-gradient(1px 1px at 137px 88px, rgba(255, 255, 255, 0.4) 50%, transparent 100%),
-      radial-gradient(1.5px 1.5px at 212px 169px, rgba(56, 189, 248, 0.35) 50%, transparent 100%);
-    background-size: 240px 220px, 310px 280px, 370px 330px;
+      radial-gradient(1px 1px at 24px 31px,
+        rgba(196, 181, 253, 0.45) 50%,
+        transparent 100%),
+      radial-gradient(1px 1px at 137px 88px,
+        rgba(255, 255, 255, 0.4) 50%,
+        transparent 100%),
+      radial-gradient(1.5px 1.5px at 212px 169px,
+        rgba(56, 189, 248, 0.35) 50%,
+        transparent 100%);
+
+    background-size:
+      240px 220px,
+      310px 280px,
+      370px 330px;
+
     backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
   }
+
+  /* Footer Layout */
 
   .footer-grid {
     display: grid;
@@ -73,46 +137,88 @@
 
   @media (min-width: 1280px) {
     .footer-grid {
-      grid-template-columns: minmax(0, 1.28fr) minmax(190px, 0.72fr) minmax(0, 1.05fr) minmax(0, 1.05fr);
+      grid-template-columns:
+        minmax(0, 1.28fr) minmax(190px, 0.72fr) minmax(0, 1.05fr) minmax(0, 1.05fr);
+
       gap: 1rem;
     }
   }
 }
 
-/* ── Custom Scrollbar ── */
-::-webkit-scrollbar { width: 5px; }
-::-webkit-scrollbar-track { background: #050411; }
+/* =========================================
+   4. CUSTOM SCROLLBAR
+========================================= */
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg);
+}
+
 ::-webkit-scrollbar-thumb {
   background: rgba(139, 92, 246, 0.45);
   border-radius: 9999px;
 }
-::-webkit-scrollbar-thumb:hover { background: rgba(56,189,248,0.85); }
 
-/* ── Grid Background Pattern ── */
-.bg-grid-pattern {
-  background-size: 40px 40px;
-  background-image:
-    linear-gradient(to right,  rgba(255,255,255,0.025) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255,255,255,0.025) 1px, transparent 1px);
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(56, 189, 248, 0.85);
 }
 
-/* ── Glassmorphism ── */
+/* Firefox */
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(139, 92, 246, 0.5) var(--color-bg);
+}
+
+/* =========================================
+   5. BACKGROUND PATTERNS
+========================================= */
+
+.bg-grid-pattern {
+  background-size: 40px 40px;
+
+  background-image:
+    linear-gradient(to right,
+      rgba(255, 255, 255, 0.025) 1px,
+      transparent 1px),
+    linear-gradient(to bottom,
+      rgba(255, 255, 255, 0.025) 1px,
+      transparent 1px);
+}
+
+/* =========================================
+   6. GLASSMORPHISM
+========================================= */
+
 .glass-panel {
-  background: rgba(10, 8, 29, 0.8);
+  background: var(--glass-bg);
+
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(167,139,250,0.2);
+
+  border: 1px solid rgba(167, 139, 250, 0.2);
 }
 
 .glass-panel-glow {
   background: rgba(10, 8, 29, 0.84);
+
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(139,92,246,0.35);
-  box-shadow: 0 10px 40px rgba(0,0,0,0.6), 0 0 30px rgba(139,92,246,0.18);
+
+  border: 1px solid rgba(139, 92, 246, 0.35);
+
+  box-shadow:
+    0 10px 40px rgba(0, 0, 0, 0.6),
+    0 0 30px rgba(139, 92, 246, 0.18);
 }
 
-/* ── Gradient Text Utilities ── */
+/* =========================================
+   7. GRADIENT TEXT
+========================================= */
+
 .text-gradient-purple-cyan {
   @apply bg-clip-text text-transparent bg-gradient-to-r from-[#A78BFA] via-[#818CF8] to-[#38BDF8];
 }
@@ -121,64 +227,185 @@
   @apply bg-clip-text text-transparent bg-gradient-to-r from-[#8B5CF6] via-[#6366F1] to-[#22D3EE];
 }
 
-/* ── Section Dividers ── */
+/* =========================================
+   8. SECTION DIVIDERS
+========================================= */
+
 .section-divider {
-  border-top: 1px solid rgba(255,255,255,0.05);
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
 }
 
-/* ── Cursor ── */
-@media (hover: hover) and (pointer: fine) {}
-
-/* ── Mobile canvas performance ── */
-@media (max-width: 640px) {
-  canvas { image-rendering: optimizeSpeed; }
-}
+/* =========================================
+   9. COSMIC STAR ANIMATION
+========================================= */
 
 .cosmic-stars {
   background-image:
-    radial-gradient(1px 1px at 17px 29px, rgba(255,255,255,0.85) 50%, transparent 100%),
-    radial-gradient(1px 1px at 96px 132px, rgba(196,181,253,0.75) 50%, transparent 100%),
-    radial-gradient(1.5px 1.5px at 188px 74px, rgba(56,189,248,0.55) 50%, transparent 100%);
-  background-size: 220px 190px, 280px 250px, 330px 290px;
+    radial-gradient(1px 1px at 17px 29px,
+      rgba(255, 255, 255, 0.85) 50%,
+      transparent 100%),
+    radial-gradient(1px 1px at 96px 132px,
+      rgba(196, 181, 253, 0.75) 50%,
+      transparent 100%),
+    radial-gradient(1.5px 1.5px at 188px 74px,
+      rgba(56, 189, 248, 0.55) 50%,
+      transparent 100%);
+
+  background-size:
+    220px 190px,
+    280px 250px,
+    330px 290px;
+
   animation: star-drift 90s linear infinite;
 }
 
 @keyframes star-drift {
-  to { background-position: 220px 190px, -280px 250px, 330px -290px; }
+  to {
+    background-position:
+      220px 190px,
+      -280px 250px,
+      330px -290px;
+  }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .cosmic-stars { animation: none; }
-}
+/* =========================================
+   10. FLOATING SKILL LOGOS
+========================================= */
 
 .skill-logo-float {
   animation: skill-logo-float 5s ease-in-out infinite;
 }
 
+@keyframes skill-logo-float {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+/* =========================================
+   11. ENGINEERING CODE BACKGROUND
+========================================= */
+
 .engineering-code {
   background-image:
-    radial-gradient(ellipse at center, rgba(91, 33, 182, 0.2), transparent 68%),
-    linear-gradient(rgba(139, 92, 246, 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(139, 92, 246, 0.035) 1px, transparent 1px);
-  background-size: auto, 32px 32px, 32px 32px;
-  mask-image: radial-gradient(ellipse at center, black 5%, transparent 75%);
+    radial-gradient(ellipse at center,
+      rgba(91, 33, 182, 0.2),
+      transparent 68%),
+    linear-gradient(rgba(139, 92, 246, 0.035) 1px,
+      transparent 1px),
+    linear-gradient(90deg,
+      rgba(139, 92, 246, 0.035) 1px,
+      transparent 1px);
+
+  background-size:
+    auto,
+    32px 32px,
+    32px 32px;
+
+  -webkit-mask-image: radial-gradient(ellipse at center,
+      black 5%,
+      transparent 75%);
+
+  mask-image: radial-gradient(ellipse at center,
+      black 5%,
+      transparent 75%);
 }
 
 .engineering-code-row {
   animation: code-glow 4s ease-in-out infinite alternate;
 }
 
-@keyframes skill-logo-float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-5px); }
+@keyframes code-glow {
+  from {
+    opacity: 0.16;
+  }
+
+  to {
+    opacity: 0.48;
+  }
 }
 
-@keyframes code-glow {
-  from { opacity: 0.16; }
-  to { opacity: 0.48; }
+/* =========================================
+   12. HOVER EFFECTS
+========================================= */
+
+@media (hover: hover) and (pointer: fine) {
+
+  .hover-lift {
+    transition:
+      transform 0.3s var(--ease-premium),
+      border-color 0.3s ease,
+      box-shadow 0.3s ease;
+  }
+
+  .hover-lift:hover {
+    transform: translateY(-5px);
+  }
+
+  .hover-glow {
+    transition: box-shadow 0.3s ease;
+  }
+
+  .hover-glow:hover {
+    box-shadow:
+      0 0 24px rgba(139, 92, 246, 0.16),
+      0 0 40px rgba(56, 189, 248, 0.06);
+  }
 }
+
+/* =========================================
+   13. MOBILE OPTIMIZATION
+========================================= */
+
+@media (max-width: 640px) {
+
+  .space-panel {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .glass-panel,
+  .glass-panel-glow {
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+
+  .cosmic-stars {
+    animation-duration: 150s;
+  }
+
+  .engineering-code-row {
+    animation: none;
+  }
+}
+
+/* =========================================
+   14. REDUCED MOTION ACCESSIBILITY
+========================================= */
 
 @media (prefers-reduced-motion: reduce) {
+
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+
+  .cosmic-stars,
   .skill-logo-float,
-  .engineering-code-row { animation: none; }
+  .engineering-code-row {
+    animation: none !important;
+  }
 }

@@ -1,5 +1,5 @@
-import React from "react";
-import { motion } from "framer-motion";
+
+import { motion, useReducedMotion } from "framer-motion";
 import {
   GraduationCap,
   Download,
@@ -8,199 +8,316 @@ import {
   Code2,
   Brain,
   Globe,
+  MapPin,
+  Laptop,
+  Target,
+  Send,
 } from "lucide-react";
-import profileProfessional from "../assets/projects/profile-professional.JPG";
-import { slideUp } from "../animations/variants";
+
+import profileProfessional from "../assets/projects/profile-professional.jpg";
 
 const highlights = [
-  { icon: Code2, label: "Java Full Stack", color: "#8B5CF6" },
+  { icon: Code2, label: "Java Full Stack", color: "#A78BFA" },
   { icon: Brain, label: "AI & Machine Learning", color: "#22D3EE" },
-  { icon: Globe, label: "Modern Web Technologies", color: "#D946EF" },
+  { icon: Globe, label: "Modern Web Technologies", color: "#E879F9" },
+];
+
+const competencies = [
+  "Clean Object-Oriented Architecture",
+  "Full Stack Web Application Design",
+  "Machine Learning & Predictive Modeling",
+  "Relational & NoSQL Database Systems",
+];
+
+const profileDetails = [
+  {
+    icon: GraduationCap,
+    title: "B.Tech",
+    subtitle: "AI & Data Science",
+    color: "#A78BFA",
+  },
+  {
+    icon: MapPin,
+    title: "Location",
+    subtitle: "Maharashtra, India",
+    color: "#22D3EE",
+  },
+  {
+    icon: Laptop,
+    title: "Opportunities",
+    subtitle: "Open to Opportunities",
+    color: "#60A5FA",
+  },
+  {
+    icon: Target,
+    title: "Primary Focus",
+    subtitle: "Full Stack Development",
+    color: "#E879F9",
+  },
 ];
 
 export default function About() {
-  return (
-    <section id="about" className="relative py-28 bg-[#08090D] overflow-hidden">
-      {/* Background ambient glows */}
-      <div className="absolute top-1/2 left-0 w-96 h-96 bg-[#8B5CF6]/8 rounded-full blur-[140px] pointer-events-none" />
-      <div className="absolute bottom-0 right-0 w-96 h-96 bg-[#22D3EE]/8 rounded-full blur-[140px] pointer-events-none" />
+  const shouldReduceMotion = useReducedMotion();
 
-      <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
-        {/* Section Header */}
+  const reveal = {
+    initial: shouldReduceMotion ? false : { opacity: 0, y: 24 },
+    whileInView: { opacity: 1, y: 0 },
+    viewport: { once: true, amount: 0.15 },
+    transition: {
+      duration: shouldReduceMotion ? 0 : 0.65,
+      ease: "easeOut",
+    },
+  };
+
+  return (
+    <section
+      id="about-me"
+      className="relative isolate overflow-hidden bg-transparent px-5 py-16 sm:px-8 md:px-12 md:py-24"
+    >
+      {/* Ambient background glows */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 bg-black/60"
+      />
+
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-0 right-[-10rem] -z-10 h-[28rem] w-[28rem] rounded-full bg-[#22D3EE]/10 blur-[130px]"
+      />
+
+      <div className="relative z-10 mx-auto w-full max-w-[1280px]">
+
+        {/* Section Heading */}
         <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-100px" }}
-          variants={slideUp}
-          className="text-center max-w-3xl mx-auto mb-20"
+          {...reveal}
+          className="mx-auto mb-10 max-w-3xl text-center md:mb-12"
         >
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/[0.08] text-xs font-mono tracking-widest uppercase text-[#8B5CF6] mb-4">
-            <Sparkles className="w-3.5 h-3.5" />
-            ABOUT ME
+          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#8B5CF6]/30 bg-[#100D27]/65 px-4 py-2 font-mono text-xs uppercase tracking-[0.18em] text-[#C4B5FD] backdrop-blur-xl">
+            <Sparkles className="h-4 w-4" />
+            About Me
           </div>
-          <h2 className="text-4xl sm:text-5xl md:text-6xl font-black tracking-tight text-white mb-4">
-            Beyond The Code.
+
+          <h2 className="text-4xl font-black tracking-tight text-white sm:text-5xl md:text-6xl">
+            A Little{" "}
+            <span className="bg-gradient-to-r from-[#A78BFA] via-[#818CF8] to-[#22D3EE] bg-clip-text text-transparent">
+              About Me
+            </span>
           </h2>
-          <p className="text-base sm:text-lg text-zinc-400">
-            Passionate about technology. Focused on building meaningful
-            solutions.
+
+          <p className="mt-4 font-serif text-base italic text-zinc-300 sm:text-lg">
+            Who I am, what I do, and what drives me.
           </p>
         </motion.div>
 
-        {/* Two-column layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-          {/* LEFT: Portrait card */}
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-80px" }}
-            variants={slideUp}
-            className="lg:col-span-5 flex justify-center"
-          >
-            <div className="relative w-full max-w-[400px] group">
-              {/* Ambient back-glow */}
-              <div className="absolute -inset-8 bg-[radial-gradient(ellipse_at_center,rgba(139,92,246,0.35)_0%,rgba(34,211,238,0.2)_50%,transparent_75%)] blur-2xl opacity-70 group-hover:opacity-90 transition-opacity duration-500 -z-10 rounded-full" />
+        {/* Main Profile Card */}
+        <motion.div
+          {...reveal}
+          className="group relative rounded-[28px] p-[1px] shadow-[0_20px_80px_rgba(0,0,0,0.3)]"
+        >
+          {/* Gradient Border */}
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 rounded-[28px] bg-gradient-to-br from-[#A855F7]/75 via-[#6366F1]/30 to-[#22D3EE]/70 opacity-80 transition-opacity duration-500 group-hover:opacity-100"
+          />
 
-              <div className="relative rounded-3xl p-[2px] bg-gradient-to-b from-purple-500/40 via-white/10 to-cyan-500/20 shadow-[0_24px_60px_rgba(0,0,0,0.85),0_0_40px_rgba(139,92,246,0.2)]">
-                <div className="relative rounded-[22px] overflow-hidden aspect-[4/5] bg-gradient-to-b from-[#1c142e] via-[#110e1c] to-[#0b0914]">
-                  <img
-                    src={profileProfessional}
-                    alt="Himanshu Dhewle – Professional Portrait"
-                    className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-700 ease-out"
-                    style={{ filter: "brightness(1.08) contrast(1.07)" }}
-                    loading="lazy"
-                  />
+          {/* Glass Card */}
+          <div className="relative grid overflow-hidden rounded-[24px] border border-white/10 bg-black/60 p-4 shadow-[0_20px_60px_rgba(0,0,0,0.2)] backdrop-blur-xl sm:p-5 lg:grid-cols-12 lg:items-center lg:gap-8 lg:p-6">
 
-                  {/* Edge rim highlights */}
-                  <div className="absolute inset-0 bg-gradient-to-r from-purple-500/8 via-transparent to-cyan-500/12 pointer-events-none mix-blend-screen" />
+            {/* Left Column: Image and Buttons */}
+            <div className="relative mx-auto flex w-full flex-col items-center lg:col-span-4">
 
-                  {/* ID badge */}
-                  <div className="absolute inset-x-4 bottom-4 p-4 rounded-xl bg-[#08090D]/88 border border-white/12 backdrop-blur-xl shadow-xl">
-                    <div className="text-sm font-bold text-white flex items-center gap-2 mb-0.5">
-                      <span className="w-2 h-2 rounded-full bg-[#10B981] animate-pulse" />
-                      Himanshu Dhewle
-                    </div>
-                    <div className="text-xs text-zinc-400 font-mono">
-                      B.Tech AI & DS · Priyadarshini COE
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </motion.div>
+              {/* Professional Image */}
+              <div className="group/image relative aspect-[4/5] w-full max-w-[320px] overflow-hidden rounded-[22px] border border-[#A78BFA]/30 bg-[#100D27]/80 sm:max-w-[340px]">
 
-          {/* RIGHT: Bio content */}
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-80px" }}
-            variants={slideUp}
-            className="lg:col-span-7 flex flex-col justify-center"
-          >
-            {/* Bio */}
-            <div className="space-y-5 text-base sm:text-lg text-zinc-300 leading-relaxed mb-8">
-              <p>
-                I am{" "}
-                <span className="text-white font-semibold">
-                  Himanshu Dhewle
-                </span>
-                , a B.Tech graduate (2026) in{" "}
-                <span className="text-[#22D3EE] font-semibold">
-                  Artificial Intelligence and Data Science
-                </span>{" "}
-                from{" "}
-                <span className="text-white font-semibold">
-                  Priyadarshini College of Engineering, Nagpur
-                </span>
-                .
-              </p>
-              <p>
-                My core focus is{" "}
-                <span className="text-[#8B5CF6] font-semibold">
-                  Java Full Stack Development
-                </span>{" "}
-                and software engineering — building practical, scalable
-                applications from backend architecture to modern frontend
-                interfaces.
-              </p>
-              <p>
-                I enjoy turning ideas into working digital products, exploring
-                new technologies, and continuously improving my problem-solving
-                skills through hands-on development.
-              </p>
-              <p className="text-zinc-400">
-                I believe in learning by building — every project is an
-                opportunity to grow technically and creatively.
-              </p>
-            </div>
-
-            {/* Focus area pills */}
-            <div className="flex flex-wrap gap-3 mb-8">
-              {highlights.map(({ icon: Icon, label, color }, i) => (
                 <div
-                  key={i}
-                  className="flex items-center gap-2 px-4 py-2 rounded-xl bg-white/[0.04] border border-white/[0.08] hover:border-white/20 transition-all duration-200"
-                >
-                  <Icon className="w-4 h-4 flex-shrink-0" style={{ color }} />
-                  <span className="text-xs sm:text-sm text-zinc-300 font-semibold">
-                    {label}
-                  </span>
-                </div>
-              ))}
-            </div>
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-t from-[#080718]/90 via-transparent to-[#8B5CF6]/10"
+                />
 
-            {/* Education card */}
-            <div className="p-6 rounded-2xl bg-[#141620]/90 border border-white/[0.08] backdrop-blur-xl mb-8 shadow-xl">
-              <div className="flex items-start gap-4">
-                <div className="p-3 rounded-xl bg-gradient-to-tr from-[#8B5CF6]/20 to-[#22D3EE]/20 border border-[#8B5CF6]/30 text-[#22D3EE] flex-shrink-0">
-                  <GraduationCap className="w-6 h-6" />
-                </div>
-                <div>
-                  <h4 className="text-base sm:text-lg font-bold text-white">
-                    Bachelor of Technology (B.Tech)
-                  </h4>
-                  <div className="text-sm text-[#8B5CF6] font-semibold mt-0.5">
-                    Artificial Intelligence &amp; Data Science
+                <img
+                  src={profileProfessional}
+                  alt="Himanshu Dhewle - Professional Portrait"
+                  className="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover/image:scale-[1.04]"
+                  style={{ filter: "brightness(1.05) contrast(1.04)" }}
+                  loading="lazy"
+                  decoding="async"
+                />
+
+                {/* Profile Identity */}
+                <div className="absolute inset-x-3 bottom-3 z-20 rounded-xl border border-white/15 bg-[#080718]/75 p-3 backdrop-blur-xl">
+                  <div className="mb-1 flex items-center gap-2">
+                    <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-400" />
+                    <span className="text-sm font-bold text-white">
+                      Himanshu Dhewle
+                    </span>
                   </div>
-                  <p className="text-xs sm:text-sm text-zinc-400 mt-1">
-                    Priyadarshini College of Engineering, Nagpur &bull; Class of
-                    2026
+
+                  <p className="text-xs text-zinc-300">
+                    B.Tech AI & Data Science · Class of 2026
                   </p>
                 </div>
               </div>
-            </div>
 
-            {/* Core competencies */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-9">
-              {[
-                "Clean Object-Oriented Architecture",
-                "Full Stack Web Application Design",
-                "Machine Learning & Predictive Modeling",
-                "Relational & NoSQL Database Systems",
-              ].map((item, idx) => (
-                <div
-                  key={idx}
-                  className="flex items-center gap-2.5 text-xs sm:text-sm text-zinc-300"
+              {/* Buttons Below Image */}
+              <div className="mt-4 flex w-full max-w-[320px] flex-col gap-2.5 sm:max-w-[340px]">
+                <a
+                  href="#contact"
+                  className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#8B5CF6] via-[#6366F1] to-[#0891B2] px-5 py-2.5 text-sm font-bold text-white shadow-[0_8px_28px_rgba(139,92,246,0.25)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_12px_35px_rgba(34,211,238,0.3)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22D3EE]"
                 >
-                  <CheckCircle2 className="w-4 h-4 text-[#10B981] flex-shrink-0" />
-                  <span>{item}</span>
-                </div>
-              ))}
+                  <Send className="h-4 w-4" />
+                  Get in Touch
+                </a>
+
+                <a
+                  href="/Himanshu_Dhewle_Resume.pdf"
+                  download="Himanshu_Dhewle_Resume.pdf"
+                  className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-[#A78BFA]/60 bg-white/[0.035] px-5 py-2.5 text-sm font-bold text-white transition-all duration-300 hover:-translate-y-1 hover:border-[#22D3EE]/70 hover:bg-[#22D3EE]/[0.08] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22D3EE]"
+                >
+                  <Download className="h-4 w-4 text-[#C4B5FD]" />
+                  Download Resume
+                </a>
+              </div>
             </div>
 
-            {/* Resume CTA */}
-            <div className="flex items-center gap-4">
-              <a
-                href="/Himanshu_Dhewle_Resume.pdf"
-                download="Himanshu_Dhewle_Resume.pdf"
-                className="inline-flex items-center gap-2 px-8 py-4 rounded-full text-sm font-bold uppercase tracking-wider text-white bg-gradient-to-r from-[#8B5CF6] via-[#6366F1] to-[#22D3EE] shadow-[0_10px_30px_rgba(139,92,246,0.35)] hover:shadow-[0_15px_40px_rgba(34,211,238,0.5)] transition-all duration-300 hover:scale-[1.03]"
-              >
-                <Download className="w-4 h-4" />
-                <span>Download Resume</span>
-              </a>
+            {/* Right Column: Profile Information */}
+            <div className="flex min-w-0 flex-col justify-center py-4 lg:col-span-8 lg:py-1">
+
+              {/* Introduction */}
+              <div className="mb-3">
+                <p className="mb-1.5 text-lg font-bold text-[#C084FC]">
+                  Hello, I'm
+                </p>
+
+                <h3 className="text-3xl font-black tracking-tight text-white sm:text-4xl md:text-5xl">
+                  Himanshu{" "}
+                  <span className="bg-gradient-to-r from-[#A78BFA] to-[#22D3EE] bg-clip-text text-transparent">
+                    Dhewle
+                  </span>
+                </h3>
+
+                <div className="mt-2 flex items-center gap-2 text-sm font-medium text-zinc-300">
+                  <Code2 className="h-5 w-5 shrink-0 text-[#A78BFA]" />
+                  Software Engineer · Fresher
+                </div>
+              </div>
+
+              {/* Bio */}
+              <div className="mb-4 space-y-2 text-sm leading-6 text-zinc-300">
+                <p>
+                  I am <strong className="text-white">Himanshu Dhewle</strong>,
+                  a B.Tech graduate (2026) in{" "}
+                  <strong className="text-[#22D3EE]">
+                    Artificial Intelligence and Data Science
+                  </strong>{" "}
+                  from{" "}
+                  <strong className="text-white">
+                    Priyadarshini College of Engineering, Nagpur
+                  </strong>.
+                </p>
+
+                <p>
+                  My core focus is{" "}
+                  <strong className="text-[#C4B5FD]">
+                    Java Full Stack Development
+                  </strong>{" "}
+                  and software engineering — building practical, scalable
+                  applications from backend architecture to modern frontend
+                  interfaces.
+                </p>
+
+                <p>
+                  I enjoy turning ideas into working digital products, exploring
+                  new technologies, and continuously improving my problem-solving
+                  skills through hands-on development.
+                </p>
+
+                <p className="text-zinc-400">
+                  I believe in learning by building — every project is an
+                  opportunity to grow technically and creatively.
+                </p>
+              </div>
+
+              {/* Information Cards */}
+              <div className="mb-4 grid grid-cols-2 gap-2">
+                {profileDetails.map(({ icon: Icon, title, subtitle, color }) => (
+                  <div
+                    key={title}
+                    className="flex min-h-[60px] min-w-0 items-center gap-2.5 rounded-xl border border-white/[0.08] bg-black/40 p-2.5 transition-all duration-300 hover:-translate-y-1 hover:border-[#8B5CF6]/40 hover:bg-[#8B5CF6]/[0.08] sm:p-3"
+                  >
+                    <div
+                      className="grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-white/10 bg-[#100D27]/80"
+                      style={{ color }}
+                    >
+                      <Icon className="h-4 w-4" />
+                    </div>
+
+                    <div className="min-w-0">
+                      <h4 className="text-sm font-bold text-white">
+                        {title}
+                      </h4>
+                      <p className="mt-0.5 break-words text-[11px] leading-4 text-zinc-400 sm:text-xs">
+                        {subtitle}
+                      </p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              {/* Areas of Interest */}
+              <div className="mb-4">
+                <p className="mb-2 text-xs font-bold uppercase tracking-[0.16em] text-zinc-500">
+                  Areas of Interest
+                </p>
+
+                <div className="flex flex-wrap gap-2">
+                  {highlights.map(({ icon: Icon, label, color }) => (
+                    <div
+                      key={label}
+                      className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 transition-all duration-300 hover:border-[#8B5CF6]/40 hover:bg-[#8B5CF6]/10"
+                    >
+                      <Icon className="h-4 w-4" style={{ color }} />
+                      <span className="text-xs font-semibold text-zinc-300">
+                        {label}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Core Competencies */}
+              <div className="mb-4 grid grid-cols-1 gap-x-5 gap-y-2 sm:grid-cols-2">
+                {competencies.map((item) => (
+                  <div key={item} className="flex min-w-0 items-start gap-2">
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
+                    <span className="text-xs leading-5 text-zinc-300 sm:text-sm">
+                      {item}
+                    </span>
+                  </div>
+                ))}
+              </div>
+
+              {/* Education */}
+              <div className="flex items-start gap-3 rounded-xl border border-[#8B5CF6]/20 bg-black/40 p-3">
+                <GraduationCap className="mt-0.5 h-5 w-5 shrink-0 text-[#A78BFA]" />
+
+                <div className="min-w-0">
+                  <h4 className="text-sm font-bold text-white">
+                    Bachelor of Technology (B.Tech)
+                  </h4>
+
+                  <p className="mt-0.5 text-xs font-semibold text-[#C4B5FD]">
+                    Artificial Intelligence & Data Science
+                  </p>
+
+                  <p className="mt-0.5 text-xs text-zinc-400">
+                    Priyadarshini College of Engineering, Nagpur · 2026
+                  </p>
+                </div>
+              </div>
+
             </div>
-          </motion.div>
-        </div>
+          </div>
+        </motion.div>
       </div>
     </section>
   );

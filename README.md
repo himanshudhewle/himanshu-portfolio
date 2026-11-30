@@ -1,54 +1,103 @@
-# Himanshu Dhewle Portfolio
 
-A React portfolio built with Vite. It is a static site and does not require a backend server or environment variables.
+# Himanshu Dhewle – Personal Portfolio
+
+A modern, responsive personal portfolio built with React, Vite, Tailwind CSS, and Framer Motion. It showcases my technical skills, projects, education, and professional background.
 
 ## Requirements
 
 - Node.js 20 or newer
 - npm
 
-## Run locally
+## Run Locally
 
-From the project directory:
+Clone the repository and navigate to the project directory.
 
 ```powershell
 npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+Open http://localhost:3000 in your browser.
 
-## Build and preview the production site
+## Build for Production
 
 ```powershell
 npm ci
 npm run build
+```
+
+Vite generates the production-ready static files inside the `dist/` directory.
+
+## Preview Production Build
+
+```powershell
 npm run preview
 ```
 
-Open [http://localhost:4173](http://localhost:4173) to verify the production build locally. Vite writes the deployable static site to `dist/`.
+Open http://localhost:4173 to preview the production build locally.
 
-## Deploy to a static host
+## Deployment
 
-Create a static-site project and use:
+This project can be deployed using static hosting providers such as:
+
+- Render Static Sites
+- Netlify
+- Vercel
+
+### Build Configuration
 
 | Setting | Value |
-| --- | --- |
+|---|---|
 | Build command | `npm ci && npm run build` |
-| Publish/output directory | `dist` |
+| Publish directory | `dist` |
 | Node.js version | `20` or newer |
+| Start command | Not required |
 
-This works with static hosting providers such as Render Static Sites, Netlify, and Vercel. No start command or backend service is needed. Deploy the site at the domain root; the app references public assets from root-relative paths.
+The application is a static frontend and does not require a backend server or environment variables.
 
-Vite copies the portrait frames, project images, and resume PDFs from `public/` into `dist/` during the production build.
+Deploy the application at the domain root because the project uses root-relative asset paths.
 
+## Assets
 
-## Before connecting a custom domain
+Vite copies static assets from the `public/` directory into `dist/` during the production build.
 
-The Open Graph URL and canonical URL are intentionally not set until the final public domain is known. After deployment, add the same full HTTPS URL to `og:url` and the canonical link in `index.html`. Do not use an email address as a website URL.
+This includes:
 
-## Notes
+- Background animation frames
+- Project preview images
+- Resume PDF files
+- Other public assets
 
-- `node_modules/` and `dist/` are excluded from the source archive; the hosting provider installs dependencies and creates `dist/` during deployment.
-- Footer project links only show projects with a valid GitHub repository URL.
-- The contact section currently uses `mailto:` links; it does not submit messages to a backend form.
+## SEO and Custom Domain
+
+The Open Graph URL and canonical URL are intentionally left unset until the final public domain is available.
+
+After deployment:
+
+1. Add your full HTTPS website URL to `og:url` in `index.html`.
+2. Add the same URL to the canonical link.
+3. Use absolute image URLs for Open Graph and Twitter sharing metadata.
+
+## Project Notes
+
+- `node_modules/` and `dist/` are excluded from the source repository.
+- Hosting providers install dependencies and generate the production build during deployment.
+- Footer project links only display projects with a valid GitHub repository URL.
+- The contact section uses `mailto:` links and does not submit messages to a backend service.
+
+## Technologies Used
+
+- React
+- JavaScript
+- Vite
+- Tailwind CSS
+- Framer Motion
+- Lucide React
+
+## Author
+
+**Himanshu Dhewle**
+
+- GitHub: https://github.com/himanshudhewle
+- LinkedIn: https://www.linkedin.com/in/himanshu-dhewle/
+- Email: himanshudhewle999@gmail.com

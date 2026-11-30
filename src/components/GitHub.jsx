@@ -1,66 +1,123 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import { Github, ExternalLink, Sparkles, GitBranch, GitCommit, Code, Terminal } from 'lucide-react';
-import { personalInfo } from '../data/socialLinks';
-import profileProfessional from '../assets/projects/profile-professional.JPG';
-import { slideUp } from '../animations/variants';
+
+import { motion, useReducedMotion } from "framer-motion";
+import {
+  Github,
+  ExternalLink,
+  GitBranch,
+  Code,
+} from "lucide-react";
+
+import { personalInfo } from "../data/socialLinks";
+import profileProfessional from "../assets/projects/profile-professional.JPG";
+import { slideUp } from "../animations/variants";
+
+const username = "himanshudhewle";
+
+const repositories = [
+  {
+    name: "influ-meet",
+    desc: "Creator meetup and smart event management platform with automated QR ticketing and slot capacity verification.",
+    stack: "MERN Stack • QR Code • Tailwind CSS",
+    url: "https://github.com/himanshudhewle/influ-meet",
+  },
+  {
+    name: "mood-music-recommender",
+    desc: "Computer vision pipeline detecting facial emotions in real-time to curate personalized Spotify playlists.",
+    stack: "Python • OpenCV • MediaPipe • Spotipy",
+    url: "https://github.com/himanshudhewle/mood-music-recommender",
+  },
+  {
+    name: "semantic-plagiarism-checker",
+    desc: "High-dimensional vector embedding similarity engine leveraging Sentence Transformers and FAISS search.",
+    stack: "Python • FAISS • Sentence Transformers",
+    url: "https://github.com/himanshudhewle/semantic-plagiarism-checker",
+  },
+  {
+    name: "aeromediq-system",
+    desc: "Environmental telemetry analysis correlating localized AQI metrics with preventative health alerts.",
+    stack: "Python • ML • Pandas • Telemetry",
+    url: "https://github.com/himanshudhewle/aeromediq-system",
+  },
+];
+
+const viewportSettings = {
+  once: true,
+  margin: "-80px",
+};
 
 export default function GitHub() {
-  const username = "himanshudhewle";
+  const shouldReduceMotion = useReducedMotion();
+
+  const animationProps = shouldReduceMotion
+    ? { initial: false }
+    : {
+      initial: "hidden",
+      whileInView: "visible",
+      viewport: viewportSettings,
+      variants: slideUp,
+    };
+
   const profileUrl = personalInfo.socialLinks.github;
 
   return (
-    <section id="github" className="relative py-28 bg-[#08090D] overflow-hidden">
+    <section
+      id="github"
+      className="relative overflow-hidden bg-[#08090D] py-28"
+    >
       {/* Background glow */}
-      <div className="absolute top-1/3 left-1/3 w-[450px] h-[450px] bg-[#8B5CF6]/10 rounded-full blur-[150px] pointer-events-none" />
+      <div className="pointer-events-none absolute left-1/3 top-1/3 h-[450px] w-[450px] rounded-full bg-[#8B5CF6]/10 blur-[150px]" />
 
-      <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
-        
+      <div className="relative z-10 mx-auto max-w-7xl px-6 md:px-12">
         {/* Section Header */}
         <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-100px" }}
-          variants={slideUp}
-          className="text-center max-w-3xl mx-auto mb-20"
+          {...animationProps}
+          viewport={viewportSettings}
+          className="mx-auto mb-20 max-w-3xl text-center"
         >
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/[0.08] text-xs font-mono tracking-widest uppercase text-[#22D3EE] mb-4">
-            <Github className="w-3.5 h-3.5" />
+          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-white/[0.04] px-3.5 py-1.5 font-mono text-xs uppercase tracking-widest text-[#22D3EE]">
+            <Github className="h-3.5 w-3.5" />
             OPEN SOURCE & VERSION CONTROL
           </div>
-          <h2 className="text-4xl sm:text-5xl md:text-6xl font-black tracking-tight text-white mb-4">
+
+          <h2 className="mb-4 text-4xl font-black tracking-tight text-white sm:text-5xl md:text-6xl">
             Code. Build. Commit. Repeat.
           </h2>
-          <p className="text-base sm:text-lg text-zinc-400">
-            Open-source repositories, architectural commits, and daily coding habits on GitHub.
+
+          <p className="text-base text-zinc-400 sm:text-lg">
+            Open-source repositories, architectural commits, and daily coding
+            habits on GitHub.
           </p>
         </motion.div>
 
         {/* GitHub Card Showcase */}
         <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-80px" }}
-          variants={slideUp}
-          className="rounded-3xl bg-[#141620]/80 border border-white/10 p-8 sm:p-12 backdrop-blur-xl shadow-2xl max-w-4xl mx-auto"
+          {...animationProps}
+          viewport={viewportSettings}
+          className="mx-auto max-w-4xl rounded-3xl border border-white/10 bg-[#141620]/80 p-8 shadow-2xl backdrop-blur-xl sm:p-12"
         >
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-6 pb-8 border-b border-white/10">
+          {/* Profile header */}
+          <div className="flex flex-col items-center justify-between gap-6 border-b border-white/10 pb-8 sm:flex-row">
             <div className="flex items-center gap-5">
-              <div className="w-16 h-16 rounded-2xl overflow-hidden border-2 border-white/20 p-1 bg-gradient-to-tr from-[#8B5CF6] to-[#22D3EE] flex-shrink-0">
+              <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-2xl border-2 border-white/20 bg-gradient-to-tr from-[#8B5CF6] to-[#22D3EE] p-1">
                 <img
                   src={profileProfessional}
                   alt={personalInfo.name}
-                  className="w-full h-full object-cover rounded-xl"
+                  loading="lazy"
+                  decoding="async"
+                  className="h-full w-full rounded-xl object-cover"
                 />
               </div>
+
               <div>
-                <h3 className="text-xl sm:text-2xl font-bold text-white flex items-center gap-2">
+                <h3 className="flex flex-wrap items-center gap-2 text-xl font-bold text-white sm:text-2xl">
                   <span>{personalInfo.name}</span>
-                  <span className="text-xs px-2.5 py-1 rounded-full bg-white/10 font-mono text-zinc-300">
+
+                  <span className="rounded-full bg-white/10 px-2.5 py-1 font-mono text-xs text-zinc-300">
                     @{username}
                   </span>
                 </h3>
-                <p className="text-sm text-zinc-400 mt-0.5">
+
+                <p className="mt-0.5 text-sm text-zinc-400">
                   Full Stack Developer & AI/DS Engineer
                 </p>
               </div>
@@ -69,74 +126,54 @@ export default function GitHub() {
             <a
               href={profileUrl}
               target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-2.5 px-6 py-3 rounded-full text-xs font-bold uppercase tracking-wider text-white bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 hover:border-white/30 transition-all duration-200"
+              rel="noopener noreferrer"
+              aria-label="Visit Himanshu's GitHub profile (opens in new tab)"
+              className="inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/[0.06] px-6 py-3 text-xs font-bold uppercase tracking-wider text-white transition-colors duration-200 hover:border-white/30 hover:bg-white/[0.12] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22D3EE]"
             >
-              <Github className="w-4 h-4 text-[#22D3EE]" />
+              <Github className="h-4 w-4 text-[#22D3EE]" />
+
               <span>Visit GitHub Profile</span>
-              <ExternalLink className="w-3.5 h-3.5" />
+
+              <ExternalLink className="h-3.5 w-3.5" />
             </a>
           </div>
 
-          {/* Featured Repositories List */}
+          {/* Featured Repositories */}
           <div className="mt-8 space-y-4">
-            <div className="text-xs font-mono uppercase tracking-wider text-zinc-400 mb-2 flex items-center gap-2">
-              <GitBranch className="w-3.5 h-3.5 text-[#8B5CF6]" />
+            <div className="mb-2 flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-zinc-400">
+              <GitBranch className="h-3.5 w-3.5 text-[#8B5CF6]" />
               FEATURED PUBLIC REPOSITORIES:
             </div>
 
-            {[
-              {
-                name: "influ-meet",
-                desc: "Creator meetup and smart event management platform with automated QR ticketing and slot capacity verification.",
-                stack: "MERN Stack • QR Code • Tailwind CSS",
-                url: "https://github.com/himanshudhewle/influ-meet"
-              },
-              {
-                name: "mood-music-recommender",
-                desc: "Computer vision pipeline detecting facial emotions in real-time to curate personalized Spotify playlists.",
-                stack: "Python • OpenCV • MediaPipe • Spotipy",
-                url: "https://github.com/himanshudhewle/mood-music-recommender"
-              },
-              {
-                name: "semantic-plagiarism-checker",
-                desc: "High-dimensional vector embedding similarity engine leveraging Sentence Transformers and FAISS search.",
-                stack: "Python • FAISS • Sentence Transformers",
-                url: "https://github.com/himanshudhewle/semantic-plagiarism-checker"
-              },
-              {
-                name: "aeromediq-system",
-                desc: "Environmental telemetry analysis correlating localized AQI metrics with preventative health alerts.",
-                stack: "Python • ML • Pandas • Telemetry",
-                url: "https://github.com/himanshudhewle/aeromediq-system"
-              }
-            ].map((repo, idx) => (
+            {repositories.map((repo) => (
               <a
-                key={idx}
+                key={repo.name}
                 href={repo.url}
                 target="_blank"
-                rel="noreferrer"
-                className="block p-5 rounded-2xl bg-white/[0.03] border border-white/[0.06] hover:border-white/20 hover:bg-white/[0.06] transition-all duration-200 group"
+                rel="noopener noreferrer"
+                aria-label={`View ${repo.name} repository on GitHub (opens in new tab)`}
+                className="group block rounded-2xl border border-white/[0.06] bg-white/[0.03] p-5 transition-colors duration-200 hover:border-white/20 hover:bg-white/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22D3EE]"
               >
-                <div className="flex items-center justify-between mb-1.5">
-                  <div className="font-mono text-sm sm:text-base font-bold text-white group-hover:text-[#22D3EE] transition-colors flex items-center gap-2">
-                    <Code className="w-4 h-4 text-[#8B5CF6]" />
+                <div className="mb-1.5 flex items-center justify-between">
+                  <div className="flex items-center gap-2 font-mono text-sm font-bold text-white transition-colors group-hover:text-[#22D3EE] sm:text-base">
+                    <Code className="h-4 w-4 text-[#8B5CF6]" />
                     <span>{repo.name}</span>
                   </div>
-                  <ExternalLink className="w-3.5 h-3.5 text-zinc-500 group-hover:text-white transition-colors" />
+
+                  <ExternalLink className="h-3.5 w-3.5 text-zinc-500 transition-colors group-hover:text-white" />
                 </div>
-                <p className="text-xs sm:text-sm text-zinc-400 mb-3 font-normal leading-relaxed">
+
+                <p className="mb-3 text-xs font-normal leading-relaxed text-zinc-400 sm:text-sm">
                   {repo.desc}
                 </p>
-                <div className="text-[11px] font-mono text-zinc-500">
+
+                <div className="font-mono text-[11px] text-zinc-500">
                   {repo.stack}
                 </div>
               </a>
             ))}
           </div>
-
         </motion.div>
-
       </div>
     </section>
   );
