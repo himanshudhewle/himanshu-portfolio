@@ -1,0 +1,5 @@
+
+User-agent: *
+Allow: /
+
+Sitemap: https://himanshu-portfolio-8rf5.onrender.com/sitemap.xml
