@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { MotionConfig } from 'framer-motion';
+import { AnimatePresence, MotionConfig } from 'framer-motion';
+import Loader from './components/Loader';
 
 import ScrollProgress from './components/ScrollProgress';
 import BackgroundCanvas from './components/BackgroundCanvas';
@@ -78,9 +79,15 @@ function BackgroundCanvasLayer() {
 }
 
 export default function App() {
+  const [showLoader, setShowLoader] = useState(true);
+
   return (
     <MotionConfig reducedMotion="user">
       <div className="relative min-h-screen overflow-x-clip bg-[#050411] text-white selection:bg-[#8B5CF6]/40 selection:text-white">
+        <AnimatePresence mode="wait">
+          {showLoader && <Loader onComplete={() => setShowLoader(false)} />}
+        </AnimatePresence>
+
         <ScrollProgress />
 
         <Navbar />

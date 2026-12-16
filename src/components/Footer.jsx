@@ -1,6 +1,5 @@
-
-import React from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import React from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
 import {
   ArrowRight,
   ArrowUp,
@@ -12,43 +11,59 @@ import {
   Linkedin,
   Mail,
   MapPin,
-} from "lucide-react";
+  Instagram,
+} from 'lucide-react';
 
-import { personalInfo } from "../data/socialLinks";
-import { projectsData } from "../data/projects";
+import { personalInfo } from '../data/socialLinks';
+import { projectsData } from '../data/projects';
+
+// Safely handle missing portfolio information.
+const profile = personalInfo ?? {};
+const profileSocialLinks = profile.socialLinks ?? {};
 
 const quickLinks = [
-  ["Home", "#home"],
-  ["About", "#about"],
-  ["Skills", "#skills"],
-  ["Projects", "#projects"],
-  ["Approach", "#approach"],
-  ["Education", "#education"],
-  ["Contact", "#contact"],
+  ['Home', '#home'],
+  ['About', '#about'],
+  ['Skills', '#skills'],
+  ['Projects', '#projects'],
+  ['Approach', '#approach'],
+  ['Education', '#education'],
+  ['Contact', '#contact'],
 ];
 
+// Social media links.
 const socialLinks = [
   {
-    label: "GitHub",
-    href: personalInfo.socialLinks.github,
+    label: 'GitHub',
+    href: profileSocialLinks.github,
     Icon: Github,
   },
   {
-    label: "LinkedIn",
-    href: personalInfo.socialLinks.linkedin,
+    label: 'LinkedIn',
+    href: profileSocialLinks.linkedin,
     Icon: Linkedin,
   },
   {
-    label: "Email",
-    href: `mailto:${personalInfo.email}`,
+    label: 'Email',
+    href: profile.email ? `mailto:${profile.email}` : undefined,
     Icon: Mail,
+  },
+  {
+    label: 'Instagram',
+    href: profileSocialLinks.instagram,
+    Icon: Instagram,
   },
 ];
 
-const selectedProjects = projectsData.filter(
+// Display only valid social links.
+const validSocialLinks = socialLinks.filter(
+  ({ href }) => typeof href === 'string' && href.trim().length > 0
+);
+
+// Safely filter GitHub projects.
+const selectedProjects = (Array.isArray(projectsData) ? projectsData : []).filter(
   (project) =>
-    typeof project.githubUrl === "string" &&
-    /^https:\/\/github\.com\//i.test(project.githubUrl)
+    typeof project?.githubUrl === 'string' && /^https:\/\/github\.com\//i.test(project.githubUrl)
 );
 
 const easing = [0.22, 1, 0.36, 1];
@@ -60,16 +75,16 @@ export default function Footer() {
   const footerAnimation = shouldReduceMotion
     ? {}
     : {
-      initial: { opacity: 0, y: 12 },
-      whileInView: { opacity: 1, y: 0 },
-      viewport: { once: true },
-      transition: { duration: 0.45, ease: easing },
-    };
+        initial: { opacity: 0, y: 12 },
+        whileInView: { opacity: 1, y: 0 },
+        viewport: { once: true },
+        transition: { duration: 0.45, ease: easing },
+      };
 
   const scrollToTop = () => {
     window.scrollTo({
       top: 0,
-      behavior: shouldReduceMotion ? "instant" : "smooth",
+      behavior: shouldReduceMotion ? 'instant' : 'smooth',
     });
   };
 
@@ -83,12 +98,7 @@ export default function Footer() {
         className="pointer-events-none absolute inset-x-0 top-0 h-20 overflow-hidden"
         aria-hidden="true"
       >
-        <svg
-          className="h-full w-full"
-          viewBox="0 0 1440 96"
-          preserveAspectRatio="none"
-          fill="none"
-        >
+        <svg className="h-full w-full" viewBox="0 0 1440 96" preserveAspectRatio="none" fill="none">
           <defs>
             <linearGradient
               id="footer-wave-gradient"
@@ -133,7 +143,6 @@ export default function Footer() {
 
       {/* Footer content */}
       <div className="footer-grid relative mx-auto max-w-[1500px] gap-4">
-
         {/* Profile */}
         <section className="rounded-2xl border border-[#8B5CF6]/30 bg-[#090719]/75 p-5 shadow-[0_16px_40px_rgba(0,0,0,0.2)] backdrop-blur-xl sm:p-6">
           <div className="flex items-center gap-3">
@@ -143,10 +152,7 @@ export default function Footer() {
 
             <div className="min-w-0">
               <p className="text-lg font-bold tracking-[-0.03em] text-white sm:text-xl">
-                Himanshu{" "}
-                <span className="text-gradient-purple-cyan">
-                  Dhewle
-                </span>
+                Himanshu <span className="text-gradient-purple-cyan">Dhewle</span>
               </p>
 
               <p className="mt-0.5 font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-zinc-400 sm:text-[11px]">
@@ -156,20 +162,22 @@ export default function Footer() {
           </div>
 
           <p className="mt-5 text-sm leading-6 text-zinc-300">
-            B.Tech graduate in Artificial Intelligence &amp; Data Science,
-            passionate about building useful, user-focused software.
+            B.Tech graduate in Artificial Intelligence &amp; Data Science, passionate about building
+            useful, user-focused software.
           </p>
 
+          {/* Social links */}
           <div className="mt-5 flex flex-wrap gap-2">
-            {socialLinks.map(({ label, href, Icon }) => {
-              const isExternal = href.startsWith("http");
+            {validSocialLinks.map(({ label, href, Icon }) => {
+              const safeHref = href.trim();
+              const isExternal = /^https?:\/\//i.test(safeHref);
 
               return (
                 <a
                   key={label}
-                  href={href}
-                  target={isExternal ? "_blank" : undefined}
-                  rel={isExternal ? "noopener noreferrer" : undefined}
+                  href={safeHref}
+                  target={isExternal ? '_blank' : undefined}
+                  rel={isExternal ? 'noopener noreferrer' : undefined}
                   aria-label={label}
                   className="grid h-10 w-10 place-items-center rounded-xl border border-[#8B5CF6]/30 bg-white/[0.03] text-zinc-300 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#38BDF8]/60 hover:bg-[#8B5CF6]/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A78BFA]"
                 >
@@ -218,7 +226,7 @@ export default function Footer() {
           <ul className="mt-2">
             {selectedProjects.map((project) => (
               <li
-                key={project.id}
+                key={project.id ?? project.githubUrl}
                 className="border-b border-white/[0.07] last:border-0"
               >
                 <a
@@ -227,9 +235,7 @@ export default function Footer() {
                   rel="noopener noreferrer"
                   className="group flex items-center justify-between gap-3 py-2.5 text-sm text-zinc-300 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A78BFA]"
                 >
-                  <span className="min-w-0 truncate">
-                    {project.shortTitle}
-                  </span>
+                  <span className="min-w-0 truncate">{project.shortTitle || 'View Project'}</span>
 
                   <ArrowUpRight
                     size={15}
@@ -250,32 +256,40 @@ export default function Footer() {
 
           <div className="mt-3 h-px bg-gradient-to-r from-[#D946EF] via-[#8B5CF6]/40 to-transparent" />
 
-          <a
-            href={`mailto:${personalInfo.email}`}
-            className="mt-4 flex items-center gap-3 text-sm text-zinc-300 transition-colors hover:text-white"
-          >
-            <Mail size={17} className="shrink-0 text-[#C4B5FD]" />
-            <span className="truncate">{personalInfo.email}</span>
-          </a>
+          {profile.email && (
+            <a
+              href={`mailto:${profile.email}`}
+              className="mt-4 flex items-center gap-3 text-sm text-zinc-300 transition-colors hover:text-white"
+            >
+              <Mail size={17} className="shrink-0 text-[#C4B5FD]" />
+              <span className="truncate">{profile.email}</span>
+            </a>
+          )}
 
-          <p className="mt-4 flex items-center gap-3 text-sm text-zinc-300">
-            <MapPin size={17} className="shrink-0 text-[#C4B5FD]" />
-            {personalInfo.location}
-          </p>
+          {profile.location && (
+            <p className="mt-4 flex items-center gap-3 text-sm text-zinc-300">
+              <MapPin size={17} className="shrink-0 text-[#C4B5FD]" />
+              {profile.location}
+            </p>
+          )}
 
-          <p className="mt-4 flex items-center gap-3 text-sm text-zinc-300">
-            <GraduationCap size={18} className="shrink-0 text-[#C4B5FD]" />
-            Class of {personalInfo.graduationYear}
-          </p>
+          {profile.graduationYear && (
+            <p className="mt-4 flex items-center gap-3 text-sm text-zinc-300">
+              <GraduationCap size={18} className="shrink-0 text-[#C4B5FD]" />
+              Class of {profile.graduationYear}
+            </p>
+          )}
 
-          <a
-            href={`mailto:${personalInfo.email}`}
-            className="mt-6 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full border border-[#A78BFA]/50 bg-gradient-to-r from-[#7C3AED] via-[#4F46E5] to-[#0891B2] px-4 py-2 text-sm font-semibold text-white shadow-[0_8px_24px_rgba(91,33,182,0.25)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_10px_28px_rgba(56,189,248,0.2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A78BFA]"
-          >
-            <Mail size={16} />
-            Get in Touch
-            <ArrowRight size={16} />
-          </a>
+          {profile.email && (
+            <a
+              href={`mailto:${profile.email}`}
+              className="mt-6 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full border border-[#A78BFA]/50 bg-gradient-to-r from-[#7C3AED] via-[#4F46E5] to-[#0891B2] px-4 py-2 text-sm font-semibold text-white shadow-[0_8px_24px_rgba(91,33,182,0.25)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_10px_28px_rgba(56,189,248,0.2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A78BFA]"
+            >
+              <Mail size={16} />
+              Get in Touch
+              <ArrowRight size={16} />
+            </a>
+          )}
         </section>
       </div>
 
@@ -287,11 +301,7 @@ export default function Footer() {
 
         <p className="inline-flex items-center justify-center gap-1.5 text-xs text-zinc-400">
           Built with
-          <Heart
-            size={13}
-            className="fill-[#D946EF] text-[#D946EF]"
-            aria-label="love"
-          />
+          <Heart size={13} className="fill-[#D946EF] text-[#D946EF]" aria-label="love" />
           using React
         </p>
 
