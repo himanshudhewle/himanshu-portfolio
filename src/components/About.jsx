@@ -1,5 +1,4 @@
-
-import { motion, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion } from 'framer-motion';
 import {
   GraduationCap,
   Download,
@@ -12,47 +11,47 @@ import {
   Laptop,
   Target,
   Send,
-} from "lucide-react";
+} from 'lucide-react';
 
-import profileProfessional from "../assets/projects/profile-professional.jpg";
+import profileProfessional from '../assets/projects/profile-professional.jpg';
 
 const highlights = [
-  { icon: Code2, label: "Java Full Stack", color: "#A78BFA" },
-  { icon: Brain, label: "AI & Machine Learning", color: "#22D3EE" },
-  { icon: Globe, label: "Modern Web Technologies", color: "#E879F9" },
+  { icon: Code2, label: 'Java Full Stack', color: '#A78BFA' },
+  { icon: Brain, label: 'AI & Machine Learning', color: '#22D3EE' },
+  { icon: Globe, label: 'Modern Web Technologies', color: '#E879F9' },
 ];
 
 const competencies = [
-  "Clean Object-Oriented Architecture",
-  "Full Stack Web Application Design",
-  "Machine Learning & Predictive Modeling",
-  "Relational & NoSQL Database Systems",
+  'Clean Object-Oriented Architecture',
+  'Full Stack Web Application Design',
+  'Machine Learning & Predictive Modeling',
+  'Relational & NoSQL Database Systems',
 ];
 
 const profileDetails = [
   {
     icon: GraduationCap,
-    title: "B.Tech",
-    subtitle: "AI & Data Science",
-    color: "#A78BFA",
+    title: 'B.Tech',
+    subtitle: 'AI & Data Science',
+    color: '#A78BFA',
   },
   {
     icon: MapPin,
-    title: "Location",
-    subtitle: "Maharashtra, India",
-    color: "#22D3EE",
+    title: 'Location',
+    subtitle: 'Maharashtra, India',
+    color: '#22D3EE',
   },
   {
     icon: Laptop,
-    title: "Opportunities",
-    subtitle: "Open to Opportunities",
-    color: "#60A5FA",
+    title: 'Opportunities',
+    subtitle: 'Open to Opportunities',
+    color: '#60A5FA',
   },
   {
     icon: Target,
-    title: "Primary Focus",
-    subtitle: "Full Stack Development",
-    color: "#E879F9",
+    title: 'Primary Focus',
+    subtitle: 'Full Stack Development',
+    color: '#E879F9',
   },
 ];
 
@@ -65,40 +64,49 @@ export default function About() {
     viewport: { once: true, amount: 0.15 },
     transition: {
       duration: shouldReduceMotion ? 0 : 0.65,
-      ease: "easeOut",
+      ease: 'easeOut',
     },
   };
 
   return (
     <section
       id="about-me"
-      className="relative isolate overflow-hidden bg-transparent px-5 py-16 sm:px-8 md:px-12 md:py-24"
+      className="space-panel relative isolate overflow-hidden border-t border-white/10 bg-[#050411]/90 px-5 py-16 sm:px-8 md:px-12 md:py-24"
     >
-      {/* Ambient background glows */}
+      {/* Ambient purple and cyan lighting, matched to the site palette */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 bg-black/60"
+        className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-br from-[#8B5CF6]/[0.07] via-transparent to-[#38BDF8]/[0.05]"
       />
 
-      <div
+      <motion.div
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-0 right-[-10rem] -z-10 h-[28rem] w-[28rem] rounded-full bg-[#22D3EE]/10 blur-[130px]"
+        className="pointer-events-none absolute -left-32 top-24 -z-10 h-72 w-72 rounded-full bg-[#8B5CF6]/10 blur-[100px]"
+        animate={
+          shouldReduceMotion ? undefined : { x: [0, 35, 0], y: [0, 24, 0], scale: [1, 1.12, 1] }
+        }
+        transition={{ duration: 16, repeat: Infinity, ease: 'easeInOut' }}
+      />
+
+      <motion.div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-28 bottom-0 -z-10 h-80 w-80 rounded-full bg-[#38BDF8]/[0.08] blur-[110px]"
+        animate={
+          shouldReduceMotion ? undefined : { x: [0, -28, 0], y: [0, -22, 0], scale: [1, 1.1, 1] }
+        }
+        transition={{ duration: 19, repeat: Infinity, ease: 'easeInOut' }}
       />
 
       <div className="relative z-10 mx-auto w-full max-w-[1280px]">
-
         {/* Section Heading */}
-        <motion.div
-          {...reveal}
-          className="mx-auto mb-10 max-w-3xl text-center md:mb-12"
-        >
+        <motion.div {...reveal} className="mx-auto mb-10 max-w-3xl text-center md:mb-12">
           <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#8B5CF6]/30 bg-[#100D27]/65 px-4 py-2 font-mono text-xs uppercase tracking-[0.18em] text-[#C4B5FD] backdrop-blur-xl">
             <Sparkles className="h-4 w-4" />
             About Me
           </div>
 
           <h2 className="text-4xl font-black tracking-tight text-white sm:text-5xl md:text-6xl">
-            A Little{" "}
+            A Little{' '}
             <span className="bg-gradient-to-r from-[#A78BFA] via-[#818CF8] to-[#22D3EE] bg-clip-text text-transparent">
               About Me
             </span>
@@ -112,7 +120,9 @@ export default function About() {
         {/* Main Profile Card */}
         <motion.div
           {...reveal}
+          whileHover={shouldReduceMotion ? undefined : { y: -4 }}
           className="group relative rounded-[28px] p-[1px] shadow-[0_20px_80px_rgba(0,0,0,0.3)]"
+          style={{ willChange: 'transform, opacity' }}
         >
           {/* Gradient Border */}
           <div
@@ -121,14 +131,11 @@ export default function About() {
           />
 
           {/* Glass Card */}
-          <div className="relative grid overflow-hidden rounded-[24px] border border-white/10 bg-black/60 p-4 shadow-[0_20px_60px_rgba(0,0,0,0.2)] backdrop-blur-xl sm:p-5 lg:grid-cols-12 lg:items-center lg:gap-8 lg:p-6">
-
+          <div className="relative grid overflow-hidden rounded-[24px] border border-white/10 bg-[#090718]/85 p-4 shadow-[0_20px_60px_rgba(0,0,0,0.28)] backdrop-blur-xl sm:p-5 lg:grid-cols-12 lg:items-center lg:gap-8 lg:p-6">
             {/* Left Column: Image and Buttons */}
             <div className="relative mx-auto flex w-full flex-col items-center lg:col-span-4">
-
               {/* Professional Image */}
               <div className="group/image relative aspect-[4/5] w-full max-w-[320px] overflow-hidden rounded-[22px] border border-[#A78BFA]/30 bg-[#100D27]/80 sm:max-w-[340px]">
-
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-t from-[#080718]/90 via-transparent to-[#8B5CF6]/10"
@@ -138,7 +145,7 @@ export default function About() {
                   src={profileProfessional}
                   alt="Himanshu Dhewle - Professional Portrait"
                   className="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover/image:scale-[1.04]"
-                  style={{ filter: "brightness(1.05) contrast(1.04)" }}
+                  style={{ filter: 'brightness(1.05) contrast(1.04)' }}
                   loading="lazy"
                   decoding="async"
                 />
@@ -147,14 +154,10 @@ export default function About() {
                 <div className="absolute inset-x-3 bottom-3 z-20 rounded-xl border border-white/15 bg-[#080718]/75 p-3 backdrop-blur-xl">
                   <div className="mb-1 flex items-center gap-2">
                     <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-400" />
-                    <span className="text-sm font-bold text-white">
-                      Himanshu Dhewle
-                    </span>
+                    <span className="text-sm font-bold text-white">Himanshu Dhewle</span>
                   </div>
 
-                  <p className="text-xs text-zinc-300">
-                    B.Tech AI & Data Science · Class of 2026
-                  </p>
+                  <p className="text-xs text-zinc-300">B.Tech AI & Data Science · Class of 2026</p>
                 </div>
               </div>
 
@@ -181,15 +184,12 @@ export default function About() {
 
             {/* Right Column: Profile Information */}
             <div className="flex min-w-0 flex-col justify-center py-4 lg:col-span-8 lg:py-1">
-
               {/* Introduction */}
               <div className="mb-3">
-                <p className="mb-1.5 text-lg font-bold text-[#C084FC]">
-                  Hello, I'm
-                </p>
+                <p className="mb-1.5 text-lg font-bold text-[#C084FC]">Hello, I'm</p>
 
                 <h3 className="text-3xl font-black tracking-tight text-white sm:text-4xl md:text-5xl">
-                  Himanshu{" "}
+                  Himanshu{' '}
                   <span className="bg-gradient-to-r from-[#A78BFA] to-[#22D3EE] bg-clip-text text-transparent">
                     Dhewle
                   </span>
@@ -204,36 +204,33 @@ export default function About() {
               {/* Bio */}
               <div className="mb-4 space-y-2 text-sm leading-6 text-zinc-300">
                 <p>
-                  I am <strong className="text-white">Himanshu Dhewle</strong>,
-                  a B.Tech graduate (2026) in{" "}
+                  I am <strong className="text-white">Himanshu Dhewle</strong>, a B.Tech graduate
+                  (2026) in{' '}
                   <strong className="text-[#22D3EE]">
                     Artificial Intelligence and Data Science
-                  </strong>{" "}
-                  from{" "}
+                  </strong>{' '}
+                  from{' '}
                   <strong className="text-white">
                     Priyadarshini College of Engineering, Nagpur
-                  </strong>.
+                  </strong>
+                  .
                 </p>
 
                 <p>
-                  My core focus is{" "}
-                  <strong className="text-[#C4B5FD]">
-                    Java Full Stack Development
-                  </strong>{" "}
-                  and software engineering — building practical, scalable
-                  applications from backend architecture to modern frontend
-                  interfaces.
+                  My core focus is{' '}
+                  <strong className="text-[#C4B5FD]">Java Full Stack Development</strong> and
+                  software engineering — building practical, scalable applications from backend
+                  architecture to modern frontend interfaces.
                 </p>
 
                 <p>
-                  I enjoy turning ideas into working digital products, exploring
-                  new technologies, and continuously improving my problem-solving
-                  skills through hands-on development.
+                  I enjoy turning ideas into working digital products, exploring new technologies,
+                  and continuously improving my problem-solving skills through hands-on development.
                 </p>
 
                 <p className="text-zinc-400">
-                  I believe in learning by building — every project is an
-                  opportunity to grow technically and creatively.
+                  I believe in learning by building — every project is an opportunity to grow
+                  technically and creatively.
                 </p>
               </div>
 
@@ -252,9 +249,7 @@ export default function About() {
                     </div>
 
                     <div className="min-w-0">
-                      <h4 className="text-sm font-bold text-white">
-                        {title}
-                      </h4>
+                      <h4 className="text-sm font-bold text-white">{title}</h4>
                       <p className="mt-0.5 break-words text-[11px] leading-4 text-zinc-400 sm:text-xs">
                         {subtitle}
                       </p>
@@ -276,9 +271,7 @@ export default function About() {
                       className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 transition-all duration-300 hover:border-[#8B5CF6]/40 hover:bg-[#8B5CF6]/10"
                     >
                       <Icon className="h-4 w-4" style={{ color }} />
-                      <span className="text-xs font-semibold text-zinc-300">
-                        {label}
-                      </span>
+                      <span className="text-xs font-semibold text-zinc-300">{label}</span>
                     </div>
                   ))}
                 </div>
@@ -289,9 +282,7 @@ export default function About() {
                 {competencies.map((item) => (
                   <div key={item} className="flex min-w-0 items-start gap-2">
                     <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
-                    <span className="text-xs leading-5 text-zinc-300 sm:text-sm">
-                      {item}
-                    </span>
+                    <span className="text-xs leading-5 text-zinc-300 sm:text-sm">{item}</span>
                   </div>
                 ))}
               </div>
@@ -301,9 +292,7 @@ export default function About() {
                 <GraduationCap className="mt-0.5 h-5 w-5 shrink-0 text-[#A78BFA]" />
 
                 <div className="min-w-0">
-                  <h4 className="text-sm font-bold text-white">
-                    Bachelor of Technology (B.Tech)
-                  </h4>
+                  <h4 className="text-sm font-bold text-white">Bachelor of Technology (B.Tech)</h4>
 
                   <p className="mt-0.5 text-xs font-semibold text-[#C4B5FD]">
                     Artificial Intelligence & Data Science
@@ -314,7 +303,6 @@ export default function About() {
                   </p>
                 </div>
               </div>
-
             </div>
           </div>
         </motion.div>

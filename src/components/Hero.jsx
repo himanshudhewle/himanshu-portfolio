@@ -1,6 +1,5 @@
-
-import { motion, useReducedMotion } from "framer-motion";
-import { ArrowDown, Download } from "lucide-react";
+import { motion, useReducedMotion } from 'framer-motion';
+import { ArrowDown, Download } from 'lucide-react';
 
 const heroTransition = {
   duration: 0.65,
@@ -12,22 +11,17 @@ export default function Hero() {
 
   return (
     <div className="absolute inset-0 z-10">
-
       {/* Top Information Badge */}
       <div className="pointer-events-none absolute inset-x-0 top-[98px] z-20 px-5 sm:px-8 md:top-[112px] md:px-12">
         <div className="mx-auto w-full max-w-[1280px]">
-          <div
-            className="inline-flex max-w-full flex-col gap-1.5 rounded-xl border border-white/10 bg-black/35 px-3 py-2.5 shadow-[0_8px_24px_rgba(0,0,0,0.15)] backdrop-blur-xl"
-          >
+          <div className="inline-flex max-w-full flex-col gap-1.5 rounded-xl border border-white/10 bg-black/35 px-3 py-2.5 shadow-[0_8px_24px_rgba(0,0,0,0.15)] backdrop-blur-xl">
             <p
               className="flex flex-wrap items-center gap-x-2
                 font-mono text-[10px] font-semibold
                 uppercase tracking-[0.1em] text-zinc-200
                 sm:text-[11px] md:text-xs"
             >
-              <span className="text-[#DDD6FE]">
-                Software Engineer
-              </span>
+              <span className="text-[#DDD6FE]">Software Engineer</span>
 
               <span aria-hidden="true" className="text-[#38BDF8]">
                 /
@@ -44,10 +38,7 @@ export default function Hero() {
     uppercase tracking-[0.1em]
     text-emerald-100/90 sm:text-[11px] md:text-xs"
             >
-              <span
-                aria-hidden="true"
-                className="relative flex h-2.5 w-2.5 shrink-0"
-              >
+              <span aria-hidden="true" className="relative flex h-2.5 w-2.5 shrink-0">
                 <span className="absolute inset-0 animate-ping rounded-full bg-emerald-400/40" />
 
                 <span
@@ -57,9 +48,7 @@ export default function Hero() {
                 />
               </span>
 
-              <span className="animate-pulse">
-                Available for opportunities
-              </span>
+              <span className="animate-pulse">Available for opportunities</span>
             </span>
           </div>
         </div>
@@ -73,16 +62,11 @@ export default function Hero() {
           md:bottom-8 md:top-[175px] md:px-12"
       >
         <div className="mx-auto flex h-full w-full max-w-[1280px] items-end">
-
           {/* Main Introduction */}
           <motion.section
             id="hero"
             aria-label="Introduction"
-            initial={
-              shouldReduceMotion
-                ? false
-                : { opacity: 0, x: -18 }
-            }
+            initial={shouldReduceMotion ? false : { opacity: 0, x: -18 }}
             animate={{ opacity: 1, x: 0 }}
             transition={heroTransition}
             className="pointer-events-auto mb-[2%] w-full max-w-[520px]
@@ -106,9 +90,7 @@ export default function Hero() {
             >
               Himanshu
               <br />
-              <span className="text-gradient-purple-cyan">
-                Dhewle
-              </span>
+              <span className="text-gradient-purple-cyan">Dhewle</span>
             </h1>
 
             {/* Professional Title */}
@@ -123,7 +105,6 @@ export default function Hero() {
                 className="h-px w-7 shrink-0
                   bg-gradient-to-r from-[#8B5CF6] to-[#38BDF8]"
               />
-
               Java Full Stack Developer
             </p>
 
@@ -133,8 +114,7 @@ export default function Hero() {
                 text-[13px] leading-6 text-zinc-200
                 sm:text-sm sm:leading-7 md:text-[15px]"
             >
-              B.Tech graduate in AI &amp; Data Science,
-              building practical web applications and
+              B.Tech graduate in AI &amp; Data Science, building practical web applications and
               exploring modern software technologies.
             </p>
 

@@ -1,18 +1,17 @@
+import React, { useEffect, useState } from 'react';
+import { MotionConfig } from 'framer-motion';
 
-import React, { useEffect, useState } from "react";
-import { MotionConfig } from "framer-motion";
-
-import ScrollProgress from "./components/ScrollProgress";
-import BackgroundCanvas from "./components/BackgroundCanvas";
-import Navbar from "./components/Navbar";
-import Hero from "./components/Hero";
-import About from "./components/About";
-import Projects from "./components/Projects";
-import EngineeringFocus from "./components/EngineeringFocus";
-import Skills from "./components/Skills";
-import Education from "./components/Education";
-import Contact from "./components/Contact";
-import Footer from "./components/Footer";
+import ScrollProgress from './components/ScrollProgress';
+import BackgroundCanvas from './components/BackgroundCanvas';
+import Navbar from './components/Navbar';
+import Hero from './components/Hero';
+import About from './components/About';
+import Projects from './components/Projects';
+import EngineeringFocus from './components/EngineeringFocus';
+import Skills from './components/Skills';
+import Education from './components/Education';
+import Contact from './components/Contact';
+import Footer from './components/Footer';
 
 // Background scroll tracking
 function BackgroundCanvasLayer() {
@@ -22,13 +21,10 @@ function BackgroundCanvasLayer() {
     let animationFrameId = null;
 
     const updateProgress = () => {
-      const scrollHeight =
-        document.documentElement.scrollHeight - window.innerHeight;
+      const scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
 
       const nextProgress =
-        scrollHeight > 0
-          ? Math.min(1, Math.max(0, window.scrollY / scrollHeight))
-          : 0;
+        scrollHeight > 0 ? Math.min(1, Math.max(0, window.scrollY / scrollHeight)) : 0;
 
       setProgress((previous) => {
         if (Math.abs(previous - nextProgress) < 0.001) {
@@ -47,26 +43,24 @@ function BackgroundCanvasLayer() {
       animationFrameId = window.requestAnimationFrame(updateProgress);
     };
 
-    window.addEventListener("scroll", scheduleUpdate, {
+    window.addEventListener('scroll', scheduleUpdate, {
       passive: true,
     });
 
-    window.addEventListener("resize", scheduleUpdate, {
+    window.addEventListener('resize', scheduleUpdate, {
       passive: true,
     });
 
     const resizeObserver =
-      typeof ResizeObserver !== "undefined"
-        ? new ResizeObserver(scheduleUpdate)
-        : null;
+      typeof ResizeObserver !== 'undefined' ? new ResizeObserver(scheduleUpdate) : null;
 
     resizeObserver?.observe(document.documentElement);
 
     scheduleUpdate();
 
     return () => {
-      window.removeEventListener("scroll", scheduleUpdate);
-      window.removeEventListener("resize", scheduleUpdate);
+      window.removeEventListener('scroll', scheduleUpdate);
+      window.removeEventListener('resize', scheduleUpdate);
 
       resizeObserver?.disconnect();
 
@@ -77,10 +71,7 @@ function BackgroundCanvasLayer() {
   }, []);
 
   return (
-    <div
-      className="pointer-events-none fixed inset-0 z-0"
-      aria-hidden="true"
-    >
+    <div className="pointer-events-none fixed inset-0 z-0" aria-hidden="true">
       <BackgroundCanvas progress={progress} />
     </div>
   );
@@ -90,7 +81,6 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="relative min-h-screen overflow-x-clip bg-[#050411] text-white selection:bg-[#8B5CF6]/40 selection:text-white">
-
         <ScrollProgress />
 
         <Navbar />
@@ -98,12 +88,8 @@ export default function App() {
         <BackgroundCanvasLayer />
 
         <main className="relative z-10 flex flex-col">
-
           {/* Home */}
-          <section
-            id="home"
-            className="relative z-10 min-h-[100svh]"
-          >
+          <section id="home" className="relative z-10 min-h-[100svh]">
             <Hero />
           </section>
 
@@ -124,11 +110,9 @@ export default function App() {
 
           {/* Contact */}
           <Contact />
-
         </main>
 
         <Footer />
-
       </div>
     </MotionConfig>
   );

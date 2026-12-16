@@ -1,14 +1,10 @@
-
-import React from "react";
-import { useScrollProgress } from "../hooks/useScrollAnimation";
+import React from 'react';
+import { useScrollProgress } from '../hooks/useScrollAnimation';
 
 export default function ScrollProgress() {
   const progress = useScrollProgress();
 
-  const normalizedProgress = Math.min(
-    100,
-    Math.max(0, progress)
-  );
+  const normalizedProgress = Math.min(100, Math.max(0, progress));
 
   return (
     <div

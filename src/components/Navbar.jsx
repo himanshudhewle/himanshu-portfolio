@@ -1,45 +1,29 @@
+import React, { useEffect, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { Code2, Download, Github, Linkedin, Menu, X } from 'lucide-react';
 
-import React, { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
-import {
-  Code2,
-  Download,
-  Github,
-  Linkedin,
-  Menu,
-  X,
-} from "lucide-react";
-
-import { personalInfo } from "../data/socialLinks";
+import { personalInfo } from '../data/socialLinks';
 
 // Navbar display order
 const navItems = [
-  { name: "Home", href: "#home", id: "home" },
-  { name: "About", href: "#about-me", id: "about-me" },
-  { name: "Skills", href: "#skills", id: "skills" },
-  { name: "Projects", href: "#projects", id: "projects" },
-  { name: "Approach", href: "#approach", id: "approach" },
-  { name: "Education", href: "#education", id: "education" },
-  { name: "Contact", href: "#contact", id: "contact" },
+  { name: 'Home', href: '#home', id: 'home' },
+  { name: 'About', href: '#about-me', id: 'about-me' },
+  { name: 'Skills', href: '#skills', id: 'skills' },
+  { name: 'Projects', href: '#projects', id: 'projects' },
+  { name: 'Approach', href: '#approach', id: 'approach' },
+  { name: 'Education', href: '#education', id: 'education' },
+  { name: 'Contact', href: '#contact', id: 'contact' },
 ];
 
 // Actual section order in App.jsx
-const sectionOrder = [
-  "home",
-  "about-me",
-  "projects",
-  "approach",
-  "skills",
-  "education",
-  "contact",
-];
+const sectionOrder = ['home', 'about-me', 'projects', 'approach', 'skills', 'education', 'contact'];
 
-const resumePath = "/Himanshu_Dhewle_Resume.pdf";
+const resumePath = '/Himanshu_Dhewle_Resume.pdf';
 
 export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  const [active, setActive] = useState("home");
+  const [active, setActive] = useState('home');
 
   // Track scroll position and active section
   useEffect(() => {
@@ -53,15 +37,14 @@ export default function Navbar() {
 
       // Home section at the top
       if (currentScrollY <= 8) {
-        setActive("home");
+        setActive('home');
         animationFrameId = null;
         return;
       }
 
       // Position where a section becomes active
       const activationPoint = window.innerHeight * 0.45;
-
-      let currentSection = "home";
+      let currentSection = 'home';
 
       // Check sections in actual page order.
       // Do not break: the last matching section wins.
@@ -70,8 +53,7 @@ export default function Navbar() {
 
         if (!element) continue;
 
-        const elementTop =
-          element.getBoundingClientRect().top;
+        const elementTop = element.getBoundingClientRect().top;
 
         if (elementTop <= activationPoint) {
           currentSection = sectionId;
@@ -85,22 +67,19 @@ export default function Navbar() {
     // Limit updates to one per animation frame
     const scheduleUpdate = () => {
       if (animationFrameId !== null) return;
-
-      animationFrameId =
-        window.requestAnimationFrame(updateNavbar);
+      animationFrameId = window.requestAnimationFrame(updateNavbar);
     };
 
-    window.addEventListener("scroll", scheduleUpdate, {
+    window.addEventListener('scroll', scheduleUpdate, {
       passive: true,
     });
 
-    window.addEventListener("resize", scheduleUpdate);
-
+    window.addEventListener('resize', scheduleUpdate);
     scheduleUpdate();
 
     return () => {
-      window.removeEventListener("scroll", scheduleUpdate);
-      window.removeEventListener("resize", scheduleUpdate);
+      window.removeEventListener('scroll', scheduleUpdate);
+      window.removeEventListener('resize', scheduleUpdate);
 
       if (animationFrameId !== null) {
         window.cancelAnimationFrame(animationFrameId);
@@ -113,15 +92,15 @@ export default function Navbar() {
     if (!open) return;
 
     const closeOnEscape = (event) => {
-      if (event.key === "Escape") {
+      if (event.key === 'Escape') {
         setOpen(false);
       }
     };
 
-    document.addEventListener("keydown", closeOnEscape);
+    document.addEventListener('keydown', closeOnEscape);
 
     return () => {
-      document.removeEventListener("keydown", closeOnEscape);
+      document.removeEventListener('keydown', closeOnEscape);
     };
   }, [open]);
 
@@ -134,37 +113,24 @@ export default function Navbar() {
     const target = document.getElementById(sectionId);
 
     if (!target) {
-      console.error(
-        `Navigation section not found: #${sectionId}`
-      );
+      console.error(`Navigation section not found: #${sectionId}`);
       return;
     }
 
     const headerOffset = 120;
 
-    const targetPosition =
-      target.getBoundingClientRect().top +
-      window.scrollY -
-      headerOffset;
+    const targetPosition = target.getBoundingClientRect().top + window.scrollY - headerOffset;
 
     // Immediately update active navigation item
     setActive(sectionId);
 
     // Update URL
-    window.history.pushState(
-      null,
-      "",
-      `#${sectionId}`
-    );
+    window.history.pushState(null, '', `#${sectionId}`);
 
     // Scroll to section
     window.scrollTo({
       top: Math.max(0, targetPosition),
-      behavior: window.matchMedia(
-        "(prefers-reduced-motion: reduce)"
-      ).matches
-        ? "auto"
-        : "smooth",
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
     });
   };
 
@@ -178,19 +144,21 @@ export default function Navbar() {
     `relative whitespace-nowrap rounded-full border px-3 py-2.5
      text-sm font-medium tracking-[-0.01em]
      transition-all duration-200 hover:scale-[1.03] active:scale-[0.98]
-     ${active === id
-      ? "border-[#8B5CF6]/65 bg-[#8B5CF6]/15 text-white shadow-[0_0_22px_rgba(139,92,246,0.2)]"
-      : "border-transparent text-zinc-200 hover:border-white/10 hover:bg-white/[0.05] hover:text-white"
-    }`;
+     ${
+       active === id
+         ? 'border-[#8B5CF6]/65 bg-[#8B5CF6]/15 text-white shadow-[0_0_22px_rgba(139,92,246,0.2)]'
+         : 'border-transparent text-zinc-200 hover:border-white/10 hover:bg-white/[0.05] hover:text-white'
+     }`;
 
   return (
     <header
       className={`fixed inset-x-4 top-4 z-50 rounded-[24px] border
         backdrop-blur-2xl transition-all duration-300
         xl:inset-x-5 xl:top-5 xl:rounded-[30px]
-        ${isScrolled
-          ? "border-[#8B5CF6]/45 bg-[#080718]/95 shadow-[0_12px_42px_rgba(0,0,0,0.4),0_0_32px_rgba(139,92,246,0.12)]"
-          : "border-[#8B5CF6]/35 bg-[#080718]/80 shadow-[0_8px_30px_rgba(0,0,0,0.28)]"
+        ${
+          isScrolled
+            ? 'border-[#8B5CF6]/45 bg-[#080718]/95 shadow-[0_12px_42px_rgba(0,0,0,0.4),0_0_32px_rgba(139,92,246,0.12)]'
+            : 'border-[#8B5CF6]/35 bg-[#080718]/80 shadow-[0_8px_30px_rgba(0,0,0,0.28)]'
         }`}
     >
       <div
@@ -203,9 +171,7 @@ export default function Navbar() {
         <div className="flex min-w-0 shrink-0 items-center">
           <a
             href="#home"
-            onClick={(event) =>
-              handleNavClick(event, "home")
-            }
+            onClick={(event) => handleNavClick(event, 'home')}
             aria-label="Himanshu Dhewle - Home"
             className="flex items-center gap-3"
           >
@@ -222,10 +188,7 @@ export default function Navbar() {
                   text-white sm:text-[17px]
                   xl:text-[19px] 2xl:text-[20px]"
               >
-                Himanshu{" "}
-                <span className="text-gradient-purple-cyan">
-                  Dhewle
-                </span>
+                Himanshu <span className="text-gradient-purple-cyan">Dhewle</span>
               </span>
 
               <span
@@ -247,18 +210,13 @@ export default function Navbar() {
 
         {/* Desktop Navigation */}
         {/* Desktop Navigation */}
-        <nav
-          className="hidden items-center gap-1 xl:flex"
-          aria-label="Primary navigation"
-        >
+        <nav className="hidden items-center gap-1 xl:flex" aria-label="Primary navigation">
           {navItems.map((item) => (
             <a
               key={item.id}
               href={item.href}
               onClick={(event) => handleNavClick(event, item.id)}
-              aria-current={
-                active === item.id ? "location" : undefined
-              }
+              aria-current={active === item.id ? 'location' : undefined}
               className={getNavClass(item.id)}
             >
               {/* Animated purple active background */}
@@ -268,7 +226,7 @@ export default function Navbar() {
                   aria-hidden="true"
                   className="absolute inset-0 z-0 rounded-full border border-[#8B5CF6]/65 bg-[#8B5CF6]/15 shadow-[0_0_22px_rgba(139,92,246,0.2)]"
                   transition={{
-                    type: "spring",
+                    type: 'spring',
                     stiffness: 380,
                     damping: 30,
                   }}
@@ -276,9 +234,7 @@ export default function Navbar() {
               )}
 
               {/* Navigation text */}
-              <span className="relative z-10">
-                {item.name}
-              </span>
+              <span className="relative z-10">{item.name}</span>
             </a>
           ))}
         </nav>
@@ -342,7 +298,7 @@ export default function Navbar() {
             xl:hidden"
           aria-expanded={open}
           aria-controls="mobile-navigation"
-          aria-label={open ? "Close navigation" : "Open navigation"}
+          aria-label={open ? 'Close navigation' : 'Open navigation'}
         >
           {open ? <X size={19} /> : <Menu size={19} />}
         </button>
@@ -371,17 +327,14 @@ export default function Navbar() {
                 <a
                   key={item.id}
                   href={item.href}
-                  onClick={(event) =>
-                    handleNavClick(event, item.id)
-                  }
-                  aria-current={
-                    active === item.id ? "location" : undefined
-                  }
+                  onClick={(event) => handleNavClick(event, item.id)}
+                  aria-current={active === item.id ? 'location' : undefined}
                   className={`rounded-xl px-4 py-3
                     text-sm font-medium transition-colors
-                    ${active === item.id
-                      ? "bg-[#8B5CF6]/20 text-white"
-                      : "text-zinc-200 hover:bg-white/[0.05] hover:text-white"
+                    ${
+                      active === item.id
+                        ? 'bg-[#8B5CF6]/20 text-white'
+                        : 'text-zinc-200 hover:bg-white/[0.05] hover:text-white'
                     }`}
                 >
                   {item.name}
