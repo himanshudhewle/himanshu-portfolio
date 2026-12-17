@@ -57,9 +57,9 @@ export default function Hero() {
       {/* Hero Content Area */}
       <div
         className="pointer-events-none absolute
-          inset-x-0 bottom-5 top-[165px]
+          inset-x-0 bottom-5 top-[180px]
           px-5 sm:px-8
-          md:bottom-8 md:top-[175px] md:px-12"
+          md:bottom-8 md:top-[190px] md:px-12"
       >
         <div className="mx-auto flex h-full w-full max-w-[1280px] items-end">
           {/* Main Introduction */}
@@ -105,7 +105,7 @@ export default function Hero() {
                 className="h-px w-7 shrink-0
                   bg-gradient-to-r from-[#8B5CF6] to-[#38BDF8]"
               />
-              Java Full Stack Developer
+              AI Engineer | Software Engineer | Full-Stack Developer
             </p>
 
             {/* Description */}
@@ -114,8 +114,9 @@ export default function Hero() {
                 text-[13px] leading-6 text-zinc-200
                 sm:text-sm sm:leading-7 md:text-[15px]"
             >
-              B.Tech graduate in AI &amp; Data Science, building practical web applications and
-              exploring modern software technologies.
+              B.Tech graduate in Artificial Intelligence & Data Science (2026), focused on Software
+              Engineering, Full-Stack Development, and AI. Passionate about building practical
+              applications and intelligent solutions to solve real-world problems.
             </p>
 
             {/* Action Buttons */}

@@ -1,4 +1,3 @@
-
 import React from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 
@@ -26,7 +25,7 @@ const stages = [
 const educationHistory = [
   {
     level: 'Graduation',
-    qualification: 'B.Tech in AI & Data Science',
+    qualification: 'B.Tech in Artificial Intelligence & Data Science',
     period: '2022 — 2026',
     institution: 'Priyadarshini College of Engineering, Nagpur',
     result: 'CGPA 6.93',
@@ -64,11 +63,11 @@ export default function Education() {
   const entranceAnimation = shouldReduceMotion
     ? {}
     : {
-      initial: 'hidden',
-      whileInView: 'visible',
-      variants: sectionAnimation,
-      viewport: { once: true, amount: 0.12 },
-    };
+        initial: 'hidden',
+        whileInView: 'visible',
+        variants: sectionAnimation,
+        viewport: { once: true, amount: 0.12 },
+      };
 
   return (
     <section
@@ -78,19 +77,11 @@ export default function Education() {
         sm:px-8 md:px-12 md:py-28"
     >
       <div className="mx-auto grid max-w-[960px] grid-cols-1 gap-14">
-
         {/* Education History */}
-        <motion.div
-          {...entranceAnimation}
-          className="border-t border-white/15 pt-5 text-center"
-        >
-          <p className="section-kicker mb-3">
-            02 / Background
-          </p>
+        <motion.div {...entranceAnimation} className="border-t border-white/15 pt-5 text-center">
+          <p className="section-kicker mb-3">02 / Background</p>
 
-          <h2 className="section-title">
-            Education
-          </h2>
+          <h2 className="section-title">Education</h2>
 
           {/* Education Timeline */}
           <div
@@ -100,7 +91,6 @@ export default function Education() {
             {educationHistory.map(
               ({ level, qualification, period, institution, result }, index) => (
                 <article key={level} className="relative">
-
                   {/* Timeline Connector */}
                   {index < educationHistory.length - 1 && (
                     <span
@@ -143,9 +133,7 @@ export default function Education() {
                         group-hover:opacity-80"
                     />
 
-                    <p className="section-kicker relative">
-                      {level}
-                    </p>
+                    <p className="section-kicker relative">{level}</p>
 
                     <h3
                       className="relative mt-2 text-lg
@@ -192,10 +180,7 @@ export default function Education() {
         </motion.div>
 
         {/* Development Process */}
-        <motion.div
-          {...entranceAnimation}
-          className="border-t border-white/15 pt-8"
-        >
+        <motion.div {...entranceAnimation} className="border-t border-white/15 pt-8">
           <header className="mx-auto max-w-2xl text-center">
             <p className="section-kicker inline-flex items-center gap-3">
               <span className="h-px w-8 bg-gradient-to-r from-transparent to-[#8B5CF6]" />
@@ -208,8 +193,7 @@ export default function Education() {
             </h2>
 
             <p className="mx-auto mt-3 max-w-xl text-sm leading-6 text-zinc-300 md:text-base">
-              A structured, iterative approach to turn ideas into useful
-              software.
+              A structured, iterative approach to turn ideas into useful software.
             </p>
           </header>
 
@@ -218,7 +202,6 @@ export default function Education() {
               lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]
               lg:gap-8"
           >
-
             {/* Visual Development Process */}
             <div className="mx-auto w-full max-w-[420px]">
               <div
@@ -306,9 +289,7 @@ export default function Education() {
                         <p className="whitespace-nowrap">
                           <span className="text-[#A78BFA]">const</span>{' '}
                           <span className="text-[#7DD3FC]">idea</span> ={' '}
-                          <span className="text-[#86EFAC]">
-                            &quot;solve a problem&quot;
-                          </span>;
+                          <span className="text-[#86EFAC]">&quot;solve a problem&quot;</span>;
                         </p>
 
                         <p className="whitespace-nowrap">
@@ -316,17 +297,12 @@ export default function Education() {
                           <span className="text-[#C4B5FD]">build</span>() {'{'}
                         </p>
 
-                        <p className="whitespace-nowrap pl-3 text-zinc-400">
-                          plan(); design();
-                        </p>
+                        <p className="whitespace-nowrap pl-3 text-zinc-400">plan(); design();</p>
 
-                        <p className="whitespace-nowrap pl-3 text-zinc-400">
-                          develop(); test();
-                        </p>
+                        <p className="whitespace-nowrap pl-3 text-zinc-400">develop(); test();</p>
 
                         <p className="whitespace-nowrap">
-                          {'}'}{' '}
-                          <span className="text-[#38BDF8]">// iterate</span>
+                          {'}'} <span className="text-[#38BDF8]">// iterate</span>
                         </p>
                       </div>
                     </div>
@@ -358,8 +334,7 @@ export default function Education() {
               </div>
 
               <p className="mx-auto mt-3 max-w-[360px] text-center text-xs leading-5 text-zinc-400">
-                From understanding the problem to preparing a release, one clear
-                step at a time.
+                From understanding the problem to preparing a release, one clear step at a time.
               </p>
             </div>
 
@@ -376,11 +351,7 @@ export default function Education() {
               {stages.map(([title, description, Icon], index) => (
                 <motion.article
                   key={title}
-                  initial={
-                    shouldReduceMotion
-                      ? false
-                      : { opacity: 0, x: 12 }
-                  }
+                  initial={shouldReduceMotion ? false : { opacity: 0, x: 12 }}
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{
                     once: true,
@@ -396,9 +367,10 @@ export default function Education() {
                     transition-[border-color,transform]
                     duration-300 hover:-translate-y-0.5
                     sm:gap-4 sm:p-4
-                    ${index % 2 === 0
-                      ? 'border-[#8B5CF6]/35 hover:border-[#8B5CF6]/65'
-                      : 'border-[#38BDF8]/30 hover:border-[#38BDF8]/60'
+                    ${
+                      index % 2 === 0
+                        ? 'border-[#8B5CF6]/35 hover:border-[#8B5CF6]/65'
+                        : 'border-[#38BDF8]/30 hover:border-[#38BDF8]/60'
                     }`}
                 >
                   <span
@@ -414,9 +386,10 @@ export default function Education() {
                     className={`grid h-11 w-11 shrink-0
                       place-items-center rounded-xl border
                       sm:h-12 sm:w-12
-                      ${index % 2 === 0
-                        ? 'border-[#8B5CF6]/40 bg-[#8B5CF6]/15 text-[#C4B5FD]'
-                        : 'border-[#38BDF8]/35 bg-[#38BDF8]/10 text-[#7DD3FC]'
+                      ${
+                        index % 2 === 0
+                          ? 'border-[#8B5CF6]/40 bg-[#8B5CF6]/15 text-[#C4B5FD]'
+                          : 'border-[#38BDF8]/35 bg-[#38BDF8]/10 text-[#7DD3FC]'
                       }`}
                   >
                     <Icon size={20} />
@@ -424,9 +397,7 @@ export default function Education() {
 
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center justify-between gap-3">
-                      <h3 className="text-sm font-bold text-white sm:text-base">
-                        {title}
-                      </h3>
+                      <h3 className="text-sm font-bold text-white sm:text-base">{title}</h3>
 
                       <span
                         className="shrink-0 rounded-md border
@@ -464,9 +435,7 @@ export default function Education() {
               rounded-full bg-[#8B5CF6]/15 blur-3xl"
           />
 
-          <p className="section-kicker relative">
-            A note on my work
-          </p>
+          <p className="section-kicker relative">A note on my work</p>
 
           <span
             aria-hidden="true"
@@ -482,8 +451,7 @@ export default function Education() {
               font-serif text-[clamp(1.5rem,2.8vw,2.25rem)]
               leading-[1.22] text-[#FAF7F2]"
           >
-            Good software is not just about writing code. It is about solving
-            meaningful problems.
+            Good software is not just about writing code. It is about solving meaningful problems.
           </blockquote>
 
           <div className="mx-auto mt-7 h-px w-16 bg-gradient-to-r from-[#8B5CF6] to-[#38BDF8]" />
