@@ -15,14 +15,12 @@
   --color-purple: #8b5cf6;
   --color-purple-light: #a78bfa;
   --color-purple-soft: #c4b5fd;
-
   --color-cyan: #38bdf8;
 
   --color-border: rgba(139, 92, 246, 0.2);
   --color-text-muted: #a1a1aa;
 
   --glass-bg: rgba(10, 8, 29, 0.82);
-
   --ease-premium: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -38,7 +36,6 @@
 
   body {
     @apply bg-[#050411] text-white font-sans antialiased leading-relaxed;
-
     overflow-x: clip;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
@@ -75,44 +72,31 @@
 ========================================= */
 
 @layer components {
-  /* Section Label */
-
   .section-kicker {
     @apply font-mono text-[10px] font-semibold uppercase tracking-[0.17em] text-[#B9A6FF];
   }
-
-  /* Section Heading */
 
   .section-title {
     @apply bg-gradient-to-r from-[#A78BFA] via-[#C4B5FD] to-[#38BDF8] bg-clip-text font-sans text-3xl font-semibold leading-tight tracking-[-0.035em] text-transparent md:text-4xl;
   }
 
-  /* Description Text */
-
   .body-copy {
     @apply text-sm leading-7 text-zinc-300 md:text-[15px];
   }
 
-  /* Cosmic Section Background */
-
   .space-panel {
     background-color: rgba(8, 7, 24, 0.58);
-
     background-image:
       radial-gradient(1px 1px at 24px 31px, rgba(196, 181, 253, 0.45) 50%, transparent 100%),
       radial-gradient(1px 1px at 137px 88px, rgba(255, 255, 255, 0.4) 50%, transparent 100%),
       radial-gradient(1.5px 1.5px at 212px 169px, rgba(56, 189, 248, 0.35) 50%, transparent 100%);
-
     background-size:
       240px 220px,
       310px 280px,
       370px 330px;
-
     backdrop-filter: blur(3px);
     -webkit-backdrop-filter: blur(3px);
   }
-
-  /* Footer Layout */
 
   .footer-grid {
     display: grid;
@@ -130,11 +114,11 @@
 
   @media (min-width: 1280px) {
     .footer-grid {
-      grid-template-columns: minmax(0, 1.28fr) minmax(190px, 0.72fr) minmax(0, 1.05fr) minmax(
-          0,
-          1.05fr
-        );
-
+      grid-template-columns:
+        minmax(0, 1.28fr)
+        minmax(190px, 0.72fr)
+        minmax(0, 1.05fr)
+        minmax(0, 1.05fr);
       gap: 1rem;
     }
   }
@@ -161,8 +145,6 @@
   background: rgba(56, 189, 248, 0.85);
 }
 
-/* Firefox */
-
 * {
   scrollbar-width: thin;
   scrollbar-color: rgba(139, 92, 246, 0.5) var(--color-bg);
@@ -174,7 +156,6 @@
 
 .bg-grid-pattern {
   background-size: 40px 40px;
-
   background-image:
     linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
@@ -186,21 +167,16 @@
 
 .glass-panel {
   background: var(--glass-bg);
-
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
-
   border: 1px solid rgba(167, 139, 250, 0.2);
 }
 
 .glass-panel-glow {
   background: rgba(10, 8, 29, 0.84);
-
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
-
   border: 1px solid rgba(139, 92, 246, 0.35);
-
   box-shadow:
     0 10px 40px rgba(0, 0, 0, 0.6),
     0 0 30px rgba(139, 92, 246, 0.18);
@@ -219,46 +195,18 @@
 }
 
 /* =========================================
-   8. SECTION DIVIDERS
+   8. BACKGROUND ANIMATIONS
 ========================================= */
-
-.section-divider {
-  border-top: 1px solid rgba(255, 255, 255, 0.05);
-}
-
-/* =========================================
-   9. COSMIC STAR ANIMATION
-========================================= */
-
-.cosmic-stars {
-  background-image:
-    radial-gradient(1px 1px at 17px 29px, rgba(255, 255, 255, 0.85) 50%, transparent 100%),
-    radial-gradient(1px 1px at 96px 132px, rgba(196, 181, 253, 0.75) 50%, transparent 100%),
-    radial-gradient(1.5px 1.5px at 188px 74px, rgba(56, 189, 248, 0.55) 50%, transparent 100%);
-
-  background-size:
-    220px 190px,
-    280px 250px,
-    330px 290px;
-
-  animation: star-drift 90s linear infinite;
-}
 
 @keyframes star-drift {
-  to {
-    background-position:
-      220px 190px,
-      -280px 250px,
-      330px -290px;
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
   }
-}
 
-/* =========================================
-   10. FLOATING SKILL LOGOS
-========================================= */
-
-.skill-logo-float {
-  animation: skill-logo-float 5s ease-in-out infinite;
+  50% {
+    transform: translate3d(-12px, 8px, 0);
+  }
 }
 
 @keyframes skill-logo-float {
@@ -268,483 +216,1322 @@
   }
 
   50% {
-    transform: translateY(-5px);
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes code-glow {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+
+  50% {
+    opacity: 0.9;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .glass-panel,
+  .glass-panel-glow {
+    transition:
+      border-color 0.3s ease,
+      box-shadow 0.3s ease,
+      background 0.3s ease;
+  }
+
+  .glass-panel:hover {
+    border-color: rgba(167, 139, 250, 0.35);
+  }
+
+  .glass-panel-glow:hover {
+    border-color: rgba(139, 92, 246, 0.55);
+    box-shadow:
+      0 10px 40px rgba(0, 0, 0, 0.6),
+      0 0 38px rgba(139, 92, 246, 0.24);
   }
 }
 
 /* =========================================
-   11. ENGINEERING CODE BACKGROUND
+   9. CINEMATIC TUNNEL LOADER
+   Deep purple + cyan atmosphere
 ========================================= */
 
-.engineering-code {
-  background-image:
-    radial-gradient(ellipse at center, rgba(91, 33, 182, 0.2), transparent 68%),
-    linear-gradient(rgba(139, 92, 246, 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(139, 92, 246, 0.035) 1px, transparent 1px);
+.cinematic-loader {
+  --loader-purple: #a855f7;
+  --loader-purple-bright: #c026ff;
+  --loader-cyan: #22d3ee;
 
-  background-size:
-    auto,
-    32px 32px,
-    32px 32px;
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
 
-  -webkit-mask-image: radial-gradient(ellipse at center, black 5%, transparent 75%);
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 100svh;
 
-  mask-image: radial-gradient(ellipse at center, black 5%, transparent 75%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  overflow: hidden;
+  isolation: isolate;
+  contain: layout paint;
+
+  color: #fff;
+
+  background:
+    radial-gradient(ellipse at 50% 43%, rgba(83, 35, 160, 0.2), transparent 48%),
+    radial-gradient(ellipse at 12% 55%, rgba(112, 35, 220, 0.14), transparent 42%),
+    radial-gradient(ellipse at 88% 52%, rgba(0, 160, 220, 0.13), transparent 42%), #02020b;
 }
 
-.engineering-code-row {
-  animation: code-glow 4s ease-in-out infinite alternate;
+/* =========================================
+   10. TUNNEL BACKGROUND
+========================================= */
+
+.tunnel-scene {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+
+  overflow: hidden;
+  perspective: 1200px;
+
+  background:
+    radial-gradient(ellipse at 50% 43%, rgba(45, 24, 100, 0.38), transparent 52%),
+    linear-gradient(180deg, #02020a 0%, #08051b 52%, #03030d 100%);
 }
 
-@keyframes code-glow {
+/* Atmospheric central vanishing point */
+
+.tunnel-scene::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+
+  left: 50%;
+  top: 42%;
+
+  width: min(65vw, 900px);
+  height: min(55vh, 500px);
+
+  transform: translate(-50%, -50%);
+
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 255, 255, 0.16) 0%,
+    rgba(168, 85, 247, 0.22) 13%,
+    rgba(91, 45, 190, 0.13) 32%,
+    rgba(34, 211, 238, 0.07) 52%,
+    transparent 74%
+  );
+
+  filter: blur(24px);
+  pointer-events: none;
+}
+
+/* Subtle distant ceiling */
+
+.tunnel-ceiling {
+  position: absolute;
+  inset: -28% 4% 48%;
+
+  transform: perspective(900px) rotateX(-28deg);
+
+  background:
+    repeating-linear-gradient(
+      90deg,
+      transparent 0,
+      transparent 10%,
+      rgba(139, 92, 246, 0.09) 10.15%,
+      transparent 10.45%
+    ),
+    linear-gradient(180deg, rgba(2, 2, 12, 0.96), rgba(12, 5, 35, 0.08));
+
+  border-bottom: 1px solid rgba(139, 92, 246, 0.12);
+
+  box-shadow:
+    0 20px 70px rgba(112, 0, 255, 0.08),
+    inset 0 -20px 40px rgba(0, 120, 255, 0.04);
+}
+
+/* =========================================
+   11. PERSPECTIVE TUNNEL FRAMES
+========================================= */
+
+.tunnel-frames {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  perspective: 1100px;
+
+  pointer-events: none;
+}
+
+.tunnel-frames span {
+  position: absolute;
+
+  left: 50%;
+  top: 42%;
+
+  width: 96%;
+  height: 88%;
+
+  border: 1px solid rgba(139, 92, 246, 0.12);
+  border-radius: 3px;
+
+  transform: translate(-50%, -50%) rotateX(5deg);
+
+  transform-origin: center center;
+
+  box-shadow:
+    0 0 22px rgba(139, 92, 246, 0.07),
+    inset 0 0 25px rgba(139, 92, 246, 0.025);
+
+  opacity: 0.35;
+
+  animation: tunnel-depth-pulse 7s ease-in-out infinite alternate;
+}
+
+/* Each frame becomes smaller and dimmer toward the center */
+
+.tunnel-frames span:nth-child(2) {
+  width: 84%;
+  height: 76%;
+  border-color: rgba(139, 92, 246, 0.16);
+  animation-delay: 0.3s;
+}
+
+.tunnel-frames span:nth-child(3) {
+  width: 70%;
+  height: 63%;
+  border-color: rgba(168, 85, 247, 0.17);
+  animation-delay: 0.6s;
+}
+
+.tunnel-frames span:nth-child(4) {
+  width: 56%;
+  height: 50%;
+  border-color: rgba(56, 130, 255, 0.17);
+  animation-delay: 0.9s;
+}
+
+.tunnel-frames span:nth-child(5) {
+  width: 42%;
+  height: 37%;
+  border-color: rgba(34, 211, 238, 0.15);
+  animation-delay: 1.2s;
+}
+
+.tunnel-frames span:nth-child(6) {
+  width: 29%;
+  height: 25%;
+  border-color: rgba(168, 85, 247, 0.12);
+  animation-delay: 1.5s;
+}
+
+.tunnel-frames span:nth-child(n + 7) {
+  opacity: 0.08;
+  border-color: rgba(196, 181, 253, 0.12);
+  box-shadow: none;
+}
+
+@keyframes tunnel-depth-pulse {
   from {
-    opacity: 0.16;
+    opacity: 0.2;
+    filter: brightness(0.85);
   }
 
   to {
     opacity: 0.48;
+    filter: brightness(1.2);
   }
 }
 
 /* =========================================
-   12. HOVER EFFECTS
+   12. TUNNEL SIDE WALLS
 ========================================= */
 
-@media (hover: hover) and (pointer: fine) {
-  .hover-lift {
-    transition:
-      transform 0.3s var(--ease-premium),
-      border-color 0.3s ease,
-      box-shadow 0.3s ease;
-  }
-
-  .hover-lift:hover {
-    transform: translateY(-5px);
-  }
-
-  .hover-glow {
-    transition: box-shadow 0.3s ease;
-  }
-
-  .hover-glow:hover {
-    box-shadow:
-      0 0 24px rgba(139, 92, 246, 0.16),
-      0 0 40px rgba(56, 189, 248, 0.06);
-  }
-}
-
-/* =========================================
-   13. MOBILE OPTIMIZATION
-========================================= */
-
-@media (max-width: 640px) {
-  .space-panel {
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-  }
-
-  .glass-panel,
-  .glass-panel-glow {
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-  }
-
-  .cosmic-stars {
-    animation-duration: 150s;
-  }
-
-  .engineering-code-row {
-    animation: none;
-  }
-}
-
-/* =========================================
-   14. REDUCED MOTION ACCESSIBILITY
-========================================= */
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto !important;
-  }
-
-  *,
-  *::before,
-  *::after {
-    animation: none !important;
-    transition: none !important;
-    scroll-behavior: auto !important;
-  }
-
-  .cosmic-stars,
-  .skill-logo-float,
-  .engineering-code-row {
-    animation: none !important;
-  }
-}
-
-/* =========================================
-   CINEMATIC PORTFOLIO INTRO
-   Kept CSS-only and transform-based for smooth rendering.
-========================================= */
-.cinematic-loader {
-  background:
-    radial-gradient(ellipse at 50% 58%, rgba(15, 48, 91, 0.32), transparent 42%),
-    radial-gradient(ellipse at 50% 110%, rgba(37, 99, 235, 0.16), transparent 48%), #02040b;
-}
-
-.cinematic-stars {
-  opacity: 0.7;
-  background-image:
-    radial-gradient(1px 1px at 8% 18%, rgba(255, 255, 255, 0.9) 50%, transparent 100%),
-    radial-gradient(1px 1px at 19% 72%, rgba(125, 211, 252, 0.85) 50%, transparent 100%),
-    radial-gradient(1px 1px at 32% 28%, rgba(255, 255, 255, 0.7) 50%, transparent 100%),
-    radial-gradient(1px 1px at 47% 12%, rgba(196, 181, 253, 0.8) 50%, transparent 100%),
-    radial-gradient(1px 1px at 64% 34%, rgba(255, 255, 255, 0.75) 50%, transparent 100%),
-    radial-gradient(1px 1px at 79% 17%, rgba(125, 211, 252, 0.8) 50%, transparent 100%),
-    radial-gradient(1px 1px at 91% 62%, rgba(255, 255, 255, 0.8) 50%, transparent 100%),
-    radial-gradient(1px 1px at 72% 82%, rgba(196, 181, 253, 0.7) 50%, transparent 100%);
-  background-size: 100% 100%;
-}
-
-.cinematic-nebula {
-  opacity: 0.7;
-  background:
-    radial-gradient(ellipse at 17% 48%, rgba(37, 99, 235, 0.13), transparent 34%),
-    radial-gradient(ellipse at 83% 42%, rgba(124, 58, 237, 0.13), transparent 32%);
-}
-
-.cinematic-vignette {
-  background: radial-gradient(ellipse at center, transparent 25%, rgba(0, 0, 0, 0.64) 100%);
-}
-
-.cinematic-grid {
-  opacity: 0.22;
-  transform: perspective(260px) rotateX(58deg);
-  transform-origin: center top;
-  background-image:
-    linear-gradient(rgba(56, 189, 248, 0.22) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(56, 189, 248, 0.2) 1px, transparent 1px);
-  background-size: 46px 34px;
-  mask-image: linear-gradient(to bottom, black, transparent 78%);
-  -webkit-mask-image: linear-gradient(to bottom, black, transparent 78%);
-}
-
-.cinematic-title {
-  color: #f8fafc;
-  text-shadow:
-    0 2px 0 rgba(148, 163, 184, 0.28),
-    0 5px 24px rgba(56, 189, 248, 0.2),
-    0 18px 48px rgba(0, 0, 0, 0.8);
-  transform-style: preserve-3d;
-}
-
-.cinematic-title-accent {
-  background: linear-gradient(105deg, #f8fafc 5%, #a5f3fc 38%, #60a5fa 68%, #c4b5fd 96%);
-  background-clip: text;
-  -webkit-background-clip: text;
-  color: transparent;
-  filter: drop-shadow(0 5px 18px rgba(59, 130, 246, 0.28));
-}
-
-.cinematic-horizon::before {
+.tunnel-side {
   position: absolute;
-  inset: 0 8%;
-  content: '';
-  border-top: 1px solid rgba(125, 211, 252, 0.5);
-  border-radius: 50%;
-  transform: perspective(90px) rotateX(22deg) scaleY(0.8);
-  box-shadow: 0 -7px 24px rgba(34, 211, 238, 0.13);
-}
+  top: -5%;
+  bottom: 10%;
 
-@media (prefers-reduced-motion: reduce) {
-  .cinematic-grid {
-    transform: none;
-  }
-}
+  width: 34%;
 
-/* Cinematic loader motion system: mostly opacity and transforms for smooth GPU animation. */
-.cinematic-stars {
-  animation: loader-stars-drift 34s linear infinite;
-}
-.cinematic-nebula {
-  animation: loader-nebula-breathe 9s ease-in-out infinite alternate;
-}
-.cinematic-scanline {
-  opacity: 0.12;
-  background: repeating-linear-gradient(
-    to bottom,
-    transparent 0 5px,
-    rgba(125, 211, 252, 0.13) 6px,
-    transparent 7px
-  );
-  mask-image: linear-gradient(to bottom, transparent, black 18%, black 82%, transparent);
-}
-.cinematic-orbit {
-  position: absolute;
-  inset: -7%;
-  border: 1px solid transparent;
-  border-radius: 50%;
+  opacity: 0.5;
   pointer-events: none;
+
+  filter: blur(0.5px);
 }
-.cinematic-orbit-a {
-  border-top-color: rgba(34, 211, 238, 0.95);
-  border-right-color: rgba(34, 211, 238, 0.35);
-  filter: drop-shadow(0 0 7px rgba(34, 211, 238, 0.75));
-  transform: rotateX(66deg) rotateZ(-24deg);
+
+.tunnel-side-left {
+  left: -13%;
+
+  background:
+    linear-gradient(115deg, transparent 25%, rgba(168, 85, 247, 0.13), transparent 75%),
+    repeating-linear-gradient(
+      115deg,
+      transparent 0 58px,
+      rgba(168, 85, 247, 0.17) 59px,
+      transparent 62px
+    );
+
+  transform: skewY(-12deg);
+
+  filter: drop-shadow(0 0 16px rgba(168, 85, 247, 0.18));
 }
-.cinematic-orbit-b {
-  inset: -13%;
-  border-bottom-color: rgba(168, 85, 247, 0.9);
-  border-left-color: rgba(168, 85, 247, 0.38);
-  filter: drop-shadow(0 0 8px rgba(168, 85, 247, 0.7));
-  transform: rotateX(68deg) rotateZ(36deg);
+
+.tunnel-side-right {
+  right: -13%;
+
+  background:
+    linear-gradient(245deg, transparent 25%, rgba(34, 211, 238, 0.12), transparent 75%),
+    repeating-linear-gradient(
+      245deg,
+      transparent 0 58px,
+      rgba(34, 211, 238, 0.16) 59px,
+      transparent 62px
+    );
+
+  transform: skewY(12deg);
+
+  filter: drop-shadow(0 0 16px rgba(34, 211, 238, 0.18));
 }
-.cinematic-orbit-c {
-  inset: -3%;
-  border-top-color: rgba(96, 165, 250, 0.55);
-  border-bottom-color: rgba(96, 165, 250, 0.2);
-  transform: rotateX(72deg) rotateZ(82deg);
-}
-.cinematic-orb-pulse {
-  background: radial-gradient(
-    circle,
-    rgba(34, 211, 238, 0.16),
-    rgba(99, 102, 241, 0.08) 52%,
-    transparent 72%
-  );
-  box-shadow: 0 0 42px rgba(34, 211, 238, 0.16);
-}
-.cinematic-logo-core {
-  background: radial-gradient(circle at 35% 25%, #1c3b67, #10152d 55%, #050914);
-  box-shadow:
-    inset 0 0 24px rgba(125, 211, 252, 0.14),
-    0 0 38px rgba(37, 99, 235, 0.3);
-}
-.cinematic-logo-text {
-  font-size: clamp(2.2rem, 5vw, 3.2rem);
-  font-weight: 900;
-  letter-spacing: -0.1em;
-  padding-right: 0.1em;
-  color: transparent;
-  background: linear-gradient(135deg, #fff 8%, #a5f3fc 42%, #a78bfa 88%);
-  background-clip: text;
-  -webkit-background-clip: text;
-  filter: drop-shadow(0 0 13px rgba(34, 211, 238, 0.45));
-}
-.cinematic-welcome {
-  letter-spacing: 0.42em;
-  text-shadow: 0 0 18px rgba(34, 211, 238, 0.4);
-}
-.cinematic-title-wrap {
-  perspective: 900px;
-}
-.cinematic-title {
-  color: #f8fafc;
-  text-shadow:
-    0 2px 0 rgba(148, 163, 184, 0.3),
-    0 7px 28px rgba(56, 189, 248, 0.2),
-    0 18px 48px rgba(0, 0, 0, 0.8);
-}
-.cinematic-title-accent {
-  background: linear-gradient(105deg, #c4f1ff 4%, #60a5fa 40%, #a78bfa 72%, #22d3ee 100%);
-  background-clip: text;
-  -webkit-background-clip: text;
-  color: transparent;
-  filter: drop-shadow(0 5px 18px rgba(59, 130, 246, 0.32));
-}
-.cinematic-name-sweep {
+
+/* =========================================
+   13. ATMOSPHERIC REFLECTIVE FLOOR
+========================================= */
+
+.tunnel-floor {
   position: absolute;
-  top: -15%;
-  bottom: -15%;
-  left: 0;
-  width: 24%;
-  transform: skewX(-20deg);
+
+  left: -18%;
+  right: -18%;
+  bottom: -35%;
+
+  height: 64%;
+
+  overflow: hidden;
+
+  transform: perspective(620px) rotateX(62deg);
+  transform-origin: center top;
+
+  background:
+    radial-gradient(
+      ellipse at 50% 0%,
+      rgba(130, 75, 255, 0.2),
+      rgba(30, 20, 75, 0.12) 38%,
+      transparent 72%
+    ),
+    linear-gradient(180deg, rgba(10, 7, 32, 0.72), #02030b 82%);
+
+  /* Remove the hard horizontal boundary */
+  border-top: 0;
+
+  box-shadow:
+    0 -12px 50px rgba(139, 92, 246, 0.08),
+    inset 0 20px 50px rgba(34, 211, 238, 0.035);
+
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.35) 12%,
+    #000 40%,
+    #000 100%
+  );
+
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.35) 12%,
+    #000 40%,
+    #000 100%
+  );
+}
+
+/* Floor perspective grid */
+
+.tunnel-floor-grid {
+  position: absolute;
+  inset: 0;
+
+  background-image:
+    linear-gradient(rgba(139, 92, 246, 0.2) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(34, 211, 238, 0.14) 1px, transparent 1px);
+
+  background-size: 78px 58px;
+
+  opacity: 0.48;
+
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.8) 30%,
+    transparent 100%
+  );
+
+  mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.8) 30%, transparent 100%);
+
+  animation: tunnel-floor-move 8s linear infinite;
+}
+
+/* Soft floor reflection */
+
+.tunnel-floor-glow {
+  position: absolute;
+  inset: 0;
+
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(196, 181, 253, 0.18), transparent 42%),
+    linear-gradient(90deg, rgba(168, 85, 247, 0.12), transparent 42%, rgba(34, 211, 238, 0.12));
+
+  filter: blur(34px);
+  opacity: 0.7;
+}
+
+.tunnel-floor-reflection {
+  position: absolute;
+
+  top: 2%;
+  left: 22%;
+
+  width: 56%;
+  height: 22%;
+
   background: linear-gradient(
     90deg,
     transparent,
-    rgba(255, 255, 255, 0.5),
-    rgba(125, 211, 252, 0.18),
+    rgba(168, 85, 247, 0.12),
+    rgba(255, 255, 255, 0.12),
+    rgba(34, 211, 238, 0.13),
     transparent
   );
-  filter: blur(7px);
+
+  filter: blur(28px);
+  opacity: 0.65;
   pointer-events: none;
 }
-.cinematic-role {
-  border: 1px solid rgba(125, 211, 252, 0.17);
-  border-radius: 999px;
+
+@keyframes tunnel-floor-move {
+  from {
+    background-position: 0 0;
+  }
+
+  to {
+    background-position: 0 58px;
+  }
+}
+
+/* =========================================
+   14. ATMOSPHERIC FOG
+========================================= */
+
+.tunnel-fog {
+  position: absolute;
+
+  bottom: 7%;
+
+  width: 42%;
+  height: 42%;
+
+  opacity: 0.4;
+  filter: blur(65px);
+
+  pointer-events: none;
+}
+
+.tunnel-fog-left {
+  left: -15%;
+
+  background: radial-gradient(ellipse, rgba(147, 0, 255, 0.42), transparent 72%);
+
+  animation: fog-float 12s ease-in-out infinite alternate;
+}
+
+.tunnel-fog-right {
+  right: -15%;
+
+  background: radial-gradient(ellipse, rgba(0, 150, 255, 0.36), transparent 72%);
+
+  animation: fog-float 14s ease-in-out infinite alternate-reverse;
+}
+
+/* Fog connecting the floor and tunnel */
+
+.tunnel-fog::after {
+  content: '';
+  position: absolute;
+  inset: -30%;
+
+  background: radial-gradient(ellipse, rgba(100, 75, 200, 0.12), transparent 68%);
+
+  filter: blur(35px);
+}
+
+.tunnel-center-glow {
+  position: absolute;
+
+  left: 50%;
+  top: 42%;
+
+  width: 68%;
+  height: 48%;
+
+  transform: translate(-50%, -50%);
+
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 255, 255, 0.12) 0%,
+    rgba(168, 85, 247, 0.18) 20%,
+    rgba(34, 211, 238, 0.07) 48%,
+    transparent 76%
+  );
+
+  filter: blur(42px);
+  pointer-events: none;
+}
+
+/* =========================================
+   15. VOLUMETRIC LIGHT BEAMS
+========================================= */
+
+.tunnel-light-beam {
+  position: absolute;
+
+  top: -22%;
+
+  width: 3px;
+  height: 90%;
+
+  opacity: 0.4;
+
+  filter: blur(2px);
+  pointer-events: none;
+}
+
+.tunnel-light-beam-left {
+  left: 16%;
+
+  transform: rotate(-27deg);
+
+  background: linear-gradient(
+    transparent,
+    rgba(168, 85, 247, 0.75),
+    rgba(168, 85, 247, 0.08),
+    transparent
+  );
+
+  box-shadow:
+    0 0 22px rgba(168, 85, 247, 0.48),
+    0 0 55px rgba(124, 58, 237, 0.2);
+}
+
+.tunnel-light-beam-right {
+  right: 16%;
+
+  transform: rotate(27deg);
+
+  background: linear-gradient(
+    transparent,
+    rgba(34, 211, 238, 0.72),
+    rgba(34, 211, 238, 0.08),
+    transparent
+  );
+
+  box-shadow:
+    0 0 22px rgba(34, 211, 238, 0.4),
+    0 0 55px rgba(37, 99, 235, 0.18);
+}
+
+/* =========================================
+   16. LIGHT TRAILS
+========================================= */
+
+.tunnel-light-trails {
+  position: absolute;
+  inset: 0;
+
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.tunnel-light-trails span {
+  position: absolute;
+
+  left: 50%;
+  top: 44%;
+
+  width: min(42vw, 560px);
+  height: 1px;
+
+  transform-origin: left center;
+
+  border-radius: 50%;
+
   background: linear-gradient(
     90deg,
-    rgba(8, 18, 42, 0.4),
-    rgba(30, 25, 65, 0.58),
-    rgba(8, 18, 42, 0.4)
+    transparent,
+    rgba(168, 85, 247, 0.65),
+    rgba(255, 255, 255, 0.72),
+    rgba(34, 211, 238, 0.65),
+    transparent
   );
+
   box-shadow:
-    inset 0 0 22px rgba(59, 130, 246, 0.08),
-    0 0 24px rgba(59, 130, 246, 0.08);
-  letter-spacing: 0.2em;
+    0 0 8px rgba(168, 85, 247, 0.5),
+    0 0 18px rgba(34, 211, 238, 0.28);
+
+  opacity: 0.35;
+
+  animation: light-trail-sweep 8s ease-in-out infinite;
 }
-.cinematic-role i {
-  color: #22d3ee;
-  font-style: normal;
-  padding: 0 0.45rem;
+
+.tunnel-light-trails span:nth-child(n + 2) {
+  opacity: 0.12;
+  animation-delay: var(--trail-delay, -4s);
 }
-.cinematic-role-line {
-  width: clamp(14px, 5vw, 44px);
+
+/* =========================================
+   17. PARTICLES
+========================================= */
+
+.loader-particles {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.loader-particles span {
+  position: absolute;
+
+  left: var(--particle-left);
+  top: var(--particle-top);
+
+  width: var(--particle-size, 2px);
+  height: var(--particle-size, 2px);
+
+  border-radius: 50%;
+
+  background: #fff;
+
+  box-shadow:
+    0 0 6px rgba(196, 181, 253, 0.8),
+    0 0 13px rgba(34, 211, 238, 0.4);
+
+  opacity: 0;
+
+  animation: particle-float var(--particle-duration, 7s) ease-in-out infinite;
+  animation-delay: var(--particle-delay, 0s);
+}
+
+/* Keep the scene uncluttered */
+.loader-particles span:nth-child(n + 13) {
+  opacity: 0 !important;
+  display: none;
+}
+
+/* =========================================
+   18. VIGNETTE AND ATMOSPHERE
+========================================= */
+
+.tunnel-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+
+  pointer-events: none;
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.5),
+      transparent 20%,
+      transparent 80%,
+      rgba(0, 0, 0, 0.5)
+    ),
+    linear-gradient(
+      180deg,
+      rgba(0, 0, 0, 0.3),
+      transparent 25%,
+      transparent 70%,
+      rgba(0, 0, 0, 0.42)
+    ),
+    radial-gradient(ellipse at center, transparent 32%, rgba(0, 0, 0, 0.38) 100%);
+}
+
+/* =========================================
+   19. MAIN CONTENT
+========================================= */
+
+.tunnel-content {
+  position: relative;
+  z-index: 5;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  width: min(90%, 1120px);
+
+  padding: 30px 0;
+
+  text-align: center;
+
+  margin-top: -1%;
+}
+
+.tunnel-heading {
+  width: 100%;
+}
+
+/* Welcome line */
+
+.tunnel-welcome {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 24px;
+  margin-bottom: 12px;
+
+  color: #f5eaff;
+
+  font-size: clamp(11px, 1.2vw, 16px);
+  font-weight: 500;
+
+  letter-spacing: 0.42em;
+
+  text-shadow: 0 0 15px rgba(196, 181, 253, 0.55);
+}
+
+.tunnel-welcome span {
+  display: block;
+
+  width: clamp(32px, 8vw, 105px);
   height: 1px;
-  background: linear-gradient(90deg, transparent, #67e8f9);
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(168, 85, 247, 0.8),
+    rgba(255, 255, 255, 0.75)
+  );
+
+  box-shadow: 0 0 9px rgba(168, 85, 247, 0.5);
 }
-.cinematic-role-line:last-child {
+
+.tunnel-welcome span:last-child {
   transform: rotate(180deg);
 }
-.cinematic-progress-track {
+
+/* =========================================
+   20. PORTFOLIO HEADING + CINEMATIC ORBIT
+========================================= */
+
+.tunnel-title-wrap {
   position: relative;
-  height: 5px;
-  overflow: hidden;
-  border: 1px solid rgba(125, 211, 252, 0.22);
-  border-radius: 999px;
-  background: rgba(148, 163, 184, 0.12);
-  box-shadow: 0 0 18px rgba(34, 211, 238, 0.08);
+  display: block;
+  width: 100%;
+  margin: 0 auto;
+  isolation: isolate;
+  overflow: visible;
 }
-.cinematic-progress-fill {
-  height: 100%;
-  border-radius: inherit;
-  background: linear-gradient(90deg, #9333ea, #6366f1 48%, #22d3ee);
-  box-shadow: 0 0 14px rgba(34, 211, 238, 0.85);
+
+/* Main portfolio title */
+.tunnel-title {
   position: relative;
+  z-index: 2;
+
+  display: block;
+  width: 100%;
+  margin: 0;
+
+  font-family: inherit;
+  font-size: clamp(58px, 11.2vw, 148px);
+  line-height: 1.05;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: -0.065em;
+  white-space: nowrap;
+
+  color: transparent;
+
+  background: linear-gradient(
+    105deg,
+    #ffffff 4%,
+    #e9d5ff 20%,
+    #b66bff 42%,
+    #e0d7ff 58%,
+    #67e8f9 80%,
+    #ffffff 100%
+  );
+
+  background-clip: text;
+  -webkit-background-clip: text;
+
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.2);
+
+  filter: drop-shadow(0 0 9px rgba(168, 85, 247, 0.42))
+    drop-shadow(0 0 22px rgba(34, 211, 238, 0.18));
 }
-.cinematic-progress-glint {
+
+/* Soft purple-cyan glow behind the heading */
+.tunnel-title-glow {
   position: absolute;
-  top: -5px;
+  z-index: 0;
+
+  left: 12%;
+  right: 12%;
+  top: 12%;
+
+  height: 80%;
+
+  border-radius: 50%;
+
+  background: linear-gradient(
+    90deg,
+    rgba(168, 85, 247, 0.32),
+    rgba(99, 102, 241, 0.24),
+    rgba(34, 211, 238, 0.32)
+  );
+
+  filter: blur(48px);
+  pointer-events: none;
+
+  animation: title-glow-pulse 4s ease-in-out infinite;
+}
+
+/* Elliptical orbit below the title */
+.tunnel-title-swoosh {
+  position: absolute;
+  z-index: 1;
+  left: -4%;
+  top: 8%;
+  width: 108%;
+  height: 85%;
+  border: 1px solid rgba(168, 85, 247, 0.55);
+  border-top-color: rgba(34, 211, 238, 0.9);
+  border-bottom-color: rgba(168, 85, 247, 0.9);
+  border-radius: 50%;
+  transform: rotate(-5deg);
+  transform-origin: center;
+  filter: drop-shadow(0 0 5px rgba(34, 211, 238, 0.55))
+    drop-shadow(0 0 13px rgba(168, 85, 247, 0.45));
+  pointer-events: none;
+  animation: orbit-float 5s ease-in-out infinite;
+}
+/* Travelling glowing light */
+.tunnel-title-swoosh::after {
+  content: '';
+
+  position: absolute;
+  top: 48%;
   left: 0;
-  width: 38px;
-  height: 14px;
+
+  width: 76px;
+  height: 3px;
+
   border-radius: 50%;
-  background: rgba(165, 243, 252, 0.85);
-  filter: blur(8px);
-  animation: loader-glint 1.5s ease-in-out infinite;
+
+  background: linear-gradient(90deg, transparent, #a855f7, #ffffff, #22d3ee, transparent);
+
+  box-shadow:
+    0 0 8px #22d3ee,
+    0 0 18px #a855f7,
+    0 0 30px rgba(34, 211, 238, 0.75);
+
+  animation: orbit-light-travel 4s linear infinite;
 }
-.cinematic-status-dot {
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: #22d3ee;
-  box-shadow: 0 0 9px #22d3ee;
-  animation: loader-dot 1.2s ease-in-out infinite;
+
+/* Subtitle */
+.tunnel-subtitle {
+  position: relative;
+  z-index: 3;
+
+  margin: 23px 0 0;
+
+  color: #f5f0ff;
+
+  font-size: clamp(11px, 1.35vw, 17px);
+  font-weight: 500;
+
+  letter-spacing: 0.025em;
+
+  text-shadow: 0 0 10px rgba(196, 181, 253, 0.3);
+
+  white-space: nowrap;
 }
-.cinematic-corner {
-  position: absolute;
-  top: 24px;
-  width: 48px;
-  height: 48px;
-  opacity: 0.7;
-  border-top: 1px solid rgba(34, 211, 238, 0.6);
+
+.tunnel-subtitle i {
+  margin: 0 5px;
+
+  color: #67e8f9;
+  font-style: normal;
+
+  text-shadow: 0 0 9px rgba(34, 211, 238, 0.8);
+  padding: 0 50px;
 }
-.cinematic-corner-left {
-  left: 24px;
-  border-left: 1px solid rgba(168, 85, 247, 0.75);
-  border-top-left-radius: 12px;
-}
-.cinematic-corner-right {
-  right: 24px;
-  border-right: 1px solid rgba(34, 211, 238, 0.75);
-  border-top-right-radius: 12px;
-}
-.cinematic-streak {
-  position: absolute;
-  width: 100px;
-  height: 1px;
-  opacity: 0;
-  background: linear-gradient(90deg, transparent, #a5f3fc, transparent);
-  box-shadow: 0 0 8px rgba(34, 211, 238, 0.7);
-  transform: rotate(-28deg);
-  animation: loader-streak 6s ease-in infinite;
-}
-.cinematic-streak-one {
-  top: 24%;
-  left: 8%;
-  animation-delay: 1s;
-}
-.cinematic-streak-two {
-  top: 38%;
-  right: 7%;
-  animation-delay: 3.4s;
-}
-@keyframes loader-stars-drift {
-  from {
-    transform: translate3d(0, 0, 0);
-  }
-  to {
-    transform: translate3d(-1.5%, 1%, 0);
-  }
-}
-@keyframes loader-nebula-breathe {
-  from {
-    opacity: 0.45;
-    filter: hue-rotate(0deg);
-  }
-  to {
-    opacity: 0.85;
-    filter: hue-rotate(18deg);
-  }
-}
-@keyframes loader-glint {
+
+/* =========================================
+   ORBIT ANIMATIONS
+========================================= */
+
+@keyframes orbit-float {
   0%,
   100% {
-    transform: translateX(-20px);
-    opacity: 0.35;
+    transform: rotate(-4deg) scaleX(0.98) translateY(0);
+    opacity: 0.72;
   }
+
   50% {
-    transform: translateX(360px);
-    opacity: 0.95;
+    transform: rotate(-2deg) scaleX(1.02) translateY(4px);
+    opacity: 1;
   }
 }
-@keyframes loader-dot {
+
+/* Light travels along the orbit */
+@keyframes orbit-light-travel {
+  0% {
+    left: 0%;
+    opacity: 0;
+    transform: translateY(-50%) scaleX(0.6);
+  }
+
+  15% {
+    opacity: 1;
+  }
+
+  85% {
+    opacity: 1;
+  }
+
+  100% {
+    left: calc(100% - 76px);
+    opacity: 0;
+    transform: translateY(-50%) scaleX(1.2);
+  }
+}
+
+/* Gentle breathing glow */
+@keyframes title-glow-pulse {
   0%,
   100% {
-    opacity: 0.35;
-    transform: scale(0.8);
+    opacity: 0.5;
+    transform: scale(0.96);
   }
+
+  50% {
+    opacity: 0.9;
+    transform: scale(1.05);
+  }
+}
+
+/* =========================================
+   21. LOADING PROGRESS
+========================================= */
+
+.tunnel-progress {
+  width: min(100%, 560px);
+
+  margin-top: clamp(58px, 8vh, 88px);
+}
+
+.tunnel-progress-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  margin-bottom: 12px;
+
+  color: #eee6ff;
+
+  font-size: 11px;
+  font-weight: 600;
+
+  letter-spacing: 0.18em;
+
+  text-shadow: 0 0 12px rgba(168, 85, 247, 0.35);
+}
+
+.tunnel-loading-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.tunnel-live-dot {
+  width: 6px;
+  height: 6px;
+
+  flex: 0 0 auto;
+
+  border-radius: 50%;
+
+  background: #22d3ee;
+
+  box-shadow:
+    0 0 7px #22d3ee,
+    0 0 14px rgba(34, 211, 238, 0.65);
+
+  animation: loader-dot-pulse 1.8s ease-in-out infinite;
+}
+
+.tunnel-progress-number {
+  color: #fff;
+
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.12em;
+}
+
+.tunnel-progress-track {
+  position: relative;
+
+  width: 100%;
+  height: 8px;
+
+  overflow: hidden;
+
+  border-radius: 999px;
+  border: 1px solid rgba(103, 232, 249, 0.48);
+
+  background: rgba(2, 6, 23, 0.88);
+
+  box-shadow:
+    0 0 12px rgba(34, 211, 238, 0.12),
+    inset 0 0 8px rgba(0, 0, 0, 0.8);
+}
+
+.tunnel-progress-fill {
+  position: relative;
+
+  height: 100%;
+  width: 0;
+
+  border-radius: inherit;
+
+  background: linear-gradient(90deg, #7e22ce, #c026ff 38%, #8b5cf6 66%, #22d3ee 100%);
+
+  box-shadow:
+    0 0 12px rgba(168, 85, 247, 0.72),
+    0 0 22px rgba(34, 211, 238, 0.4);
+}
+
+.tunnel-progress-light {
+  position: absolute;
+
+  top: 0;
+  left: 80%;
+
+  width: 34px;
+  height: 100%;
+
+  border-radius: 50%;
+
+  background: #fff;
+
+  filter: blur(5px);
+
+  box-shadow:
+    0 0 10px #fff,
+    0 0 20px #22d3ee,
+    0 0 30px #a855f7;
+
+  pointer-events: none;
+}
+
+.tunnel-progress-bottom {
+  display: flex;
+  justify-content: space-between;
+
+  margin-top: 10px;
+
+  color: rgba(196, 181, 253, 0.58);
+
+  font-size: 9px;
+  font-weight: 500;
+
+  letter-spacing: 0.2em;
+}
+
+/* =========================================
+   22. ANIMATIONS
+========================================= */
+
+@keyframes fog-float {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.28;
+  }
+
+  to {
+    transform: translate3d(0, -18px, 0) scale(1.1);
+    opacity: 0.48;
+  }
+}
+
+@keyframes light-trail-sweep {
+  0%,
+  100% {
+    opacity: 0.08;
+    transform: translate(-50%, -50%) rotate(-8deg) scaleX(0.7);
+  }
+
+  50% {
+    opacity: 0.4;
+    transform: translate(-50%, -50%) rotate(2deg) scaleX(1);
+  }
+}
+
+@keyframes particle-float {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.6);
+  }
+
+  50% {
+    opacity: 0.7;
+    transform: translate3d(0, -8px, 0) scale(1);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate3d(0, -24px, 0) scale(0.6);
+  }
+}
+
+@keyframes loader-dot-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.85);
+  }
+
   50% {
     opacity: 1;
-    transform: scale(1.25);
+    transform: scale(1.2);
   }
 }
-@keyframes loader-streak {
-  0%,
-  12% {
-    opacity: 0;
-    transform: translate3d(-25px, 20px, 0) rotate(-28deg);
+
+/* =========================================
+   23. RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 768px) {
+  .tunnel-content {
+    width: 92%;
+    margin-top: -2%;
   }
-  18% {
-    opacity: 0.85;
+
+  .tunnel-welcome {
+    gap: 12px;
+    letter-spacing: 0.28em;
   }
-  34% {
-    opacity: 0;
-    transform: translate3d(180px, -100px, 0) rotate(-28deg);
+
+  .tunnel-welcome span {
+    width: 34px;
   }
-  100% {
-    opacity: 0;
+
+  .tunnel-title {
+    font-size: clamp(48px, 12vw, 88px);
+    letter-spacing: -0.06em;
+  }
+
+  .tunnel-title-swoosh {
+    left: 2%;
+    width: 96%;
+    top: 88%;
+    height: 32%;
+  }
+
+  .tunnel-title-swoosh::after {
+    width: 45px;
+  }
+
+  .tunnel-subtitle {
+    margin-top: 20px;
+    font-size: 11px;
+    letter-spacing: 0.02em;
+  }
+
+  .tunnel-subtitle i {
+    margin: 0 4px;
+  }
+
+  .tunnel-progress {
+    width: 84%;
+    margin-top: 58px;
+  }
+
+  .tunnel-progress-meta {
+    letter-spacing: 0.13em;
+  }
+
+  .tunnel-frames span {
+    width: 96%;
+  }
+
+  .tunnel-side {
+    opacity: 0.35;
+  }
+
+  .tunnel-light-beam {
+    opacity: 0.28;
+  }
+
+  .tunnel-light-trails span {
+    width: 65vw;
+  }
+
+  .tunnel-floor-grid {
+    opacity: 0.32;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .cinematic-stars,
-  .cinematic-nebula,
-  .cinematic-progress-glint,
-  .cinematic-status-dot,
-  .cinematic-streak {
-    animation: none !important;
-  }
-}
+
 @media (max-width: 480px) {
-  .cinematic-welcome {
-    letter-spacing: 0.25em;
+  .tunnel-content {
+    width: 94%;
+    padding: 20px 0;
   }
-  .cinematic-role {
+
+  .tunnel-welcome {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    gap: 8px;
+  }
+
+  .tunnel-welcome span {
+    width: 22px;
+  }
+
+  .tunnel-title {
+    font-size: clamp(38px, 12.3vw, 60px);
+    letter-spacing: -0.065em;
+  }
+
+  .tunnel-title-swoosh {
+    left: -3%;
+    width: 106%;
+    top: 8%;
+    height: 85%;
+  }
+
+  .tunnel-title-swoosh::after {
+    width: 35px;
+  }
+
+  .tunnel-subtitle {
+    margin-top: 18px;
+    font-size: 8px;
+    letter-spacing: 0.015em;
+  }
+
+  .tunnel-subtitle i {
+    margin: 0 3px;
+  }
+
+  .tunnel-progress {
+    width: 88%;
+    margin-top: 48px;
+  }
+
+  .tunnel-progress-meta {
+    font-size: 9px;
+    letter-spacing: 0.09em;
+  }
+
+  .tunnel-progress-bottom {
+    font-size: 8px;
     letter-spacing: 0.1em;
   }
-  .cinematic-corner {
-    top: 14px;
-    width: 28px;
-    height: 28px;
+
+  .tunnel-progress-track {
+    height: 7px;
+  }
+
+  .tunnel-floor-grid {
+    background-size: 48px 42px;
+    opacity: 0.25;
+  }
+
+  .tunnel-side {
+    opacity: 0.22;
+  }
+
+  .tunnel-fog {
+    opacity: 0.28;
+  }
+
+  .tunnel-center-glow {
+    width: 90%;
+    height: 42%;
+  }
+
+  .tunnel-frames span:nth-child(n + 5) {
+    opacity: 0.06;
+  }
+
+  .tunnel-light-beam {
+    opacity: 0.2;
+  }
+}
+
+/* Short landscape screens */
+
+@media (max-height: 600px) and (min-width: 481px) {
+  .tunnel-content {
+    transform: scale(0.8);
+  }
+
+  .tunnel-progress {
+    margin-top: 32px;
+  }
+
+  .tunnel-welcome {
+    margin-bottom: 6px;
+  }
+
+  .tunnel-subtitle {
+    margin-top: 16px;
+  }
+}
+
+@media (max-height: 500px) and (max-width: 480px) {
+  .tunnel-content {
+    transform: scale(0.72);
+  }
+
+  .tunnel-progress {
+    margin-top: 24px;
+  }
+}
+
+/* =========================================
+   24. REDUCED MOTION ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .tunnel-frames span,
+  .tunnel-floor-grid,
+  .tunnel-fog,
+  .tunnel-light-trails span,
+  .loader-particles span,
+  .tunnel-title-swoosh,
+  .tunnel-title-swoosh::after,
+  .tunnel-title-glow {
+    animation: none !important;
+  }
+  .tunnel-live-dot {
+    animation: none !important;
+  }
+
+  .tunnel-progress-light {
+    display: none;
   }
 }

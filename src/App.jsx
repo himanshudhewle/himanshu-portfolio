@@ -78,14 +78,98 @@ function BackgroundCanvasLayer() {
   );
 }
 
+// Wait until the portfolio's initial page content and visual assets are ready.
+async function waitForPortfolioAssets() {
+  // Wait for the browser's complete load event.
+  if (document.readyState !== 'complete') {
+    await new Promise((resolve) => {
+      window.addEventListener('load', resolve, { once: true });
+    });
+  }
+
+  // Wait for web fonts.
+  if (document.fonts?.ready) {
+    await document.fonts.ready;
+  }
+
+  // Allow React and the browser to render.
+  await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+
+  // Load images from every section, including lazy-loaded images.
+  const images = Array.from(document.images);
+
+  await Promise.all(
+    images.map((img) => {
+      img.loading = 'eager';
+
+      const waitForImage = new Promise((resolve) => {
+        if (img.complete) {
+          resolve();
+          return;
+        }
+
+        const finish = () => resolve();
+
+        img.addEventListener('load', finish, { once: true });
+        img.addEventListener('error', finish, { once: true });
+      });
+
+      const decodeImage = img.decode ? img.decode().catch(() => undefined) : Promise.resolve();
+
+      // Avoid waiting forever for a failed or stalled image.
+      const timeout = new Promise((resolve) => {
+        window.setTimeout(resolve, 15000);
+      });
+
+      return Promise.race([Promise.all([waitForImage, decodeImage]), timeout]);
+    })
+  );
+}
+
 export default function App() {
   const [showLoader, setShowLoader] = useState(true);
+  const [isAppReady, setIsAppReady] = useState(false);
+
+  // Lock page scrolling while the loader is visible.
+  useEffect(() => {
+    if (!showLoader) return;
+
+    const previousBodyOverflow = document.body.style.overflow;
+    const previousHtmlOverflow = document.documentElement.style.overflow;
+    const previousBodyOverscroll = document.body.style.overscrollBehavior;
+
+    document.body.style.overflow = 'hidden';
+    document.documentElement.style.overflow = 'hidden';
+    document.body.style.overscrollBehavior = 'none';
+
+    return () => {
+      document.body.style.overflow = previousBodyOverflow;
+      document.documentElement.style.overflow = previousHtmlOverflow;
+      document.body.style.overscrollBehavior = previousBodyOverscroll;
+    };
+  }, [showLoader]);
+
+  // Check whether the portfolio is ready.
+  useEffect(() => {
+    let cancelled = false;
+
+    waitForPortfolioAssets().then(() => {
+      if (!cancelled) {
+        setIsAppReady(true);
+      }
+    });
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   return (
     <MotionConfig reducedMotion="user">
       <div className="relative min-h-screen overflow-x-clip bg-[#050411] text-white selection:bg-[#8B5CF6]/40 selection:text-white">
+        {/* Loading screen */}
         <AnimatePresence mode="wait">
-          {showLoader && <Loader onComplete={() => setShowLoader(false)} />}
+          {showLoader && <Loader isReady={isAppReady} onComplete={() => setShowLoader(false)} />}
         </AnimatePresence>
 
         <ScrollProgress />
