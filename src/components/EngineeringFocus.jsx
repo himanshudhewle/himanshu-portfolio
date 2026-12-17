@@ -1,10 +1,5 @@
-
 import React, { useState } from 'react';
-import {
-  AnimatePresence,
-  motion,
-  useReducedMotion,
-} from 'framer-motion';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 
 import {
   CheckCircle2,
@@ -14,6 +9,11 @@ import {
   Search,
   Sparkles,
   Unlock,
+  Lightbulb,
+  ClipboardList,
+  Bug,
+  PanelsTopLeft,
+  TrendingUp,
 } from 'lucide-react';
 
 const codeRows = [
@@ -28,19 +28,40 @@ const codeRows = [
 
 const workflowSteps = [
   {
-    title: 'Understand the goal',
-    description: 'Clarify the problem before choosing an approach.',
-    Icon: Search,
+    number: '01',
+    title: 'Clear idea',
+    description: 'Understand the problem and define the goal.',
+    Icon: Lightbulb,
   },
   {
-    title: 'Build in steps',
-    description: 'Keep the implementation focused and easy to follow.',
+    number: '02',
+    title: 'Thoughtful planning',
+    description: 'Choose the right approach before coding.',
+    Icon: ClipboardList,
+  },
+  {
+    number: '03',
+    title: 'Design the solution',
+    description: 'Create a clear structure before starting implementation.',
+    Icon: PanelsTopLeft,
+  },
+  {
+    number: '04',
+    title: 'Implementation',
+    description: 'Build the solution in focused steps.',
     Icon: Code2,
   },
   {
-    title: 'Check the result',
-    description: 'Test behavior and refine the experience.',
-    Icon: CheckCircle2,
+    number: '05',
+    title: 'Careful testing',
+    description: 'Test functionality and check for issues.',
+    Icon: Bug,
+  },
+  {
+    number: '06',
+    title: 'Continuous improvement',
+    description: 'Refine the solution and improve the experience.',
+    Icon: TrendingUp,
   },
 ];
 
@@ -56,20 +77,15 @@ export default function EngineeringFocus() {
         sm:px-8 md:px-12 md:py-24"
     >
       <div className="mx-auto max-w-[1080px]">
-
         {/* Section Heading */}
         <header className="mx-auto max-w-2xl text-center">
-          <p className="section-kicker mb-3">
-            Engineering mindset
-          </p>
+          <p className="section-kicker mb-3">Engineering mindset</p>
 
-          <h2 className="section-title text-4xl md:text-5xl">
-            Thoughtful by design.
-          </h2>
+          <h2 className="section-title text-4xl md:text-5xl">Thoughtful by design.</h2>
 
           <p className="body-copy mx-auto mt-4 max-w-xl">
-            A considered build moves from a clear idea to implementation,
-            then through careful testing.
+            A considered build moves from a clear idea to implementation, then through careful
+            testing.
           </p>
         </header>
 
@@ -83,8 +99,7 @@ export default function EngineeringFocus() {
           {/* Background Effects */}
           <div
             className={`engineering-code pointer-events-none
-              absolute inset-0 ${shouldReduceMotion ? '[animation:none]' : ''
-              }`}
+              absolute inset-0 ${shouldReduceMotion ? '[animation:none]' : ''}`}
             aria-hidden="true"
           />
 
@@ -101,14 +116,10 @@ export default function EngineeringFocus() {
               <p
                 key={row}
                 className={`engineering-code-row whitespace-nowrap
-                  text-center ${shouldReduceMotion ? '[animation:none]' : ''
-                  }`}
+                  text-center ${shouldReduceMotion ? '[animation:none]' : ''}`}
                 style={{
-                  animationDelay: shouldReduceMotion
-                    ? '0s'
-                    : `${index * 0.3}s`,
-                  transform: `translateX(${index % 2 === 0 ? '1rem' : '-1rem'
-                    })`,
+                  animationDelay: shouldReduceMotion ? '0s' : `${index * 0.3}s`,
+                  transform: `translateX(${index % 2 === 0 ? '1rem' : '-1rem'})`,
                 }}
               >
                 {row}
@@ -124,11 +135,7 @@ export default function EngineeringFocus() {
             >
               {/* Outer Rotating Ring */}
               <motion.div
-                animate={
-                  shouldReduceMotion
-                    ? undefined
-                    : { rotate: 360 }
-                }
+                animate={shouldReduceMotion ? undefined : { rotate: 360 }}
                 transition={{
                   duration: 36,
                   repeat: Infinity,
@@ -136,10 +143,7 @@ export default function EngineeringFocus() {
                 }}
                 className={`pointer-events-none absolute inset-1
                   rounded-full border transition-colors duration-500
-                  ${isUnlocked
-                    ? 'border-[#38BDF8]/45'
-                    : 'border-[#8B5CF6]/35'
-                  }`}
+                  ${isUnlocked ? 'border-[#38BDF8]/45' : 'border-[#8B5CF6]/35'}`}
                 aria-hidden="true"
               />
 
@@ -148,10 +152,7 @@ export default function EngineeringFocus() {
                 className={`pointer-events-none absolute inset-7
                   rounded-full border border-dashed
                   transition-colors duration-500
-                  ${isUnlocked
-                    ? 'border-[#38BDF8]/45'
-                    : 'border-[#38BDF8]/30'
-                  }`}
+                  ${isUnlocked ? 'border-[#38BDF8]/45' : 'border-[#38BDF8]/30'}`}
                 aria-hidden="true"
               />
 
@@ -160,19 +161,13 @@ export default function EngineeringFocus() {
                 <motion.button
                   type="button"
                   aria-label={
-                    isUnlocked
-                      ? 'Hide the engineering workflow'
-                      : 'Reveal the engineering workflow'
+                    isUnlocked ? 'Hide the engineering workflow' : 'Reveal the engineering workflow'
                   }
                   aria-expanded={isUnlocked}
                   aria-controls="engineering-workflow"
                   aria-pressed={isUnlocked}
                   onClick={() => setIsUnlocked((previous) => !previous)}
-                  whileTap={
-                    shouldReduceMotion
-                      ? undefined
-                      : { scale: 0.94 }
-                  }
+                  whileTap={shouldReduceMotion ? undefined : { scale: 0.94 }}
                   className={`grid h-20 w-20 place-items-center
                     rounded-2xl border text-white
                     shadow-[0_0_45px_rgba(139,92,246,0.35)]
@@ -182,9 +177,10 @@ export default function EngineeringFocus() {
                     focus-visible:outline-offset-4
                     focus-visible:outline-[#38BDF8]
                     sm:h-24 sm:w-24
-                    ${isUnlocked
-                      ? 'border-[#38BDF8]/70 bg-[#0A2535] text-[#7DD3FC] shadow-[0_0_45px_rgba(56,189,248,0.32)]'
-                      : 'border-[#A78BFA]/50 bg-[#160D35]/95 text-[#C4B5FD]'
+                    ${
+                      isUnlocked
+                        ? 'border-[#38BDF8]/70 bg-[#0A2535] text-[#7DD3FC] shadow-[0_0_45px_rgba(56,189,248,0.32)]'
+                        : 'border-[#A78BFA]/50 bg-[#160D35]/95 text-[#C4B5FD]'
                     }`}
                 >
                   {isUnlocked ? (
@@ -201,9 +197,7 @@ export default function EngineeringFocus() {
                     text-[9px] uppercase tracking-[0.13em]
                     text-[#DDD6FE]"
                 >
-                  {isUnlocked
-                    ? 'Workflow revealed'
-                    : 'Click to explore'}
+                  {isUnlocked ? 'Workflow revealed' : 'Click to explore'}
                 </span>
               </div>
 
@@ -287,13 +281,9 @@ export default function EngineeringFocus() {
                     </span>
                   </div>
 
-                  <h3 className="text-sm font-semibold text-white">
-                    {title}
-                  </h3>
+                  <h3 className="text-sm font-semibold text-white">{title}</h3>
 
-                  <p className="mt-2 text-xs leading-5 text-zinc-400">
-                    {description}
-                  </p>
+                  <p className="mt-2 text-xs leading-5 text-zinc-400">{description}</p>
                 </div>
               ))}
             </motion.div>
